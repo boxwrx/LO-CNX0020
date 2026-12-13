@@ -72,14 +72,16 @@ Pick the one which best serves your needs:
     If you are looking at this repository open in GitHub follow these steps:<br><br>
     <ol>
         <li>Scroll up and click the <i>code</i> button at the top of the repository.</li>
-        <li>Select the <i>Codespaces</i> tab.</i>
+        <li>Select the <i>Cloud</i> tab, and underneath that the <i>Codespaces</i> section.</li>
         <li>Click the button to <i>Create codespace on main</i>.</li>
+        <li>In the new browser tab wait for the Codespace to be built.
+            When the poup asking if you trust the authors appears, allow it.</li>
     </ol>
     Wait for the post-installation command in the embedded terminal window at the bottom of VS Code to complete running before proceeding:<br><br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && .venv/bin/python scripts/install_kernel_extension.py<br><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>
@@ -129,7 +131,7 @@ Pick the one which best serves your needs:
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && .venv/bin/python scripts/install_kernel_extension.py<br><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>

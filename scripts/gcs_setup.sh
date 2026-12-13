@@ -31,7 +31,8 @@ echo "Creating Python virtual environment..." | tee -a ${pwd}/scripts/setup.log
     python3 -m venv .venv &&
     .venv/bin/python -m pip install --upgrade pip &&
     .venv/bin/python -m pip install -e . &&
-    .venv/bin/python -m ipykernel install --user --name cnx0020 --display-name 'CNX0020 Python 3.12 (.venv)'
+    .venv/bin/python -m ipykernel install --user --name cnx0020 --display-name 'CNX0020 Python 3.12 (.venv)' &&
+    .venv/bin/python scripts/install_kernel_extension.py /google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
 ) 2>&1 | tee -a ${pwd}/scripts/setup.log
 
 echo "Setup completed successfully." | tee -a ${pwd}/scripts/setup.log
