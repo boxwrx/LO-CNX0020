@@ -25,8 +25,22 @@ Using the supplied VirtualBox image may not work in several situations:
 
 Running the Python environment supplied here in a GitHub Codespace or Google Cloud Shell only requires a browser
 and no requirement to install software on your local computer, and uses Visual Studio Code as the IDE.
-The only adaptation to the lab instructions is to ignore the VirtualBox setup and in Visual Studio Code
-launch the Jupyter Notebook files by clicking on them in the *Explorer* panel.
+
+## Modified Activity Instructions
+
+Refer back to these modifications to the activity instructions after launching the sandbox:
+
+1. Follow the instructions for Activity 1-, 1-2, and 1-3 as they stand.
+1. Modify activity 2-1:
+    Skip steps 1 through 2-a.
+    The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
+1. In step 2-b the CDSP folder location changes from /home/student to the root of this project.
+    Locate the folder in the VS Code *Explorer* panel.
+1. In 2-c, expand the CSDP folder and the ETL folder under it.
+1. In 2-d, click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it.
+1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
+1. In the remainder of the activities in the book ignore any instructins to open Jupyter Notebook, search for the *.ipynb* file, and open it.
+    Instead, locate the file in the *Explorer* panel and open in in VS Code. 
 
 The environment is designed to be cloud-hosted or started in a local docker container.
 A virtual Python environment has been established at launch in the *.venv* folder, and the *settings.json* file
