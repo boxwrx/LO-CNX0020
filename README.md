@@ -51,7 +51,7 @@ The VS Code configuration file *settings.json* uses *.venv* as the default Pytho
 There are three ways to initialize and use the development environment.
 Pick the one which best serves your needs:
 
-## <sup>&#9312;</sup> Run in a virtual GitHub Codespace:
+### <sup>&#9312;</sup> Run in a virtual GitHub Codespace:
 <blockquote>
     A Codespace is a Docker cotnainer running in a Debian Linux virtual computer at GitHub.
     You must be signed onto a personal GitHub account to launch the Codespace.
@@ -66,7 +66,7 @@ Pick the one which best serves your needs:
     The documentation for GitHub Codespaces begins here: <a href="https://docs.github.com/en/codespaces">https://docs.github.com/en/codespaces</a>.
     </blockquote><br>
 
-## <sup>&#9313;</sup> Run in a virtual Google Cloud Shell:
+### <sup>&#9313;</sup> Run in a virtual Google Cloud Shell:
 <blockquote>
     A Cloud Shell is a Debian Linux virtual computer hosted at Google.
     You must be signed onto Google with a personal account to launch the virtual computer.
@@ -80,7 +80,7 @@ Pick the one which best serves your needs:
     </ol>
     The workspace will persist in your Google Cloud Shell until it is deleted.<br><br>
     <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/java-devbox&cloudshell_workspace=.&&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click if you want to open it in a new tab).<br>
-    <h3>Restarting Google Cloud Shell</h3>
+    <h4>Restarting Google Cloud Shell</h4>
     If your environment times out and you cannot reconnect in the browser tab, or if you shut down the browser and want to get back to your work,
     use <a href="https://ide.cloud.google.com">https://ide.cloud.google.com</a> to launch the environment with the IDE.
     This should reopen the workspace that was last open.
@@ -92,7 +92,7 @@ Pick the one which best serves your needs:
     The documentation for Google Cloud Shell begins here: <a href="https://docs.cloud.google.com/shell/docs">https://docs.cloud.google.com/shell/docs</a>.
     </blockquote>
 
-## <sup>&#9314;</sup> Run in a local Docker container:
+### <sup>&#9314;</sup> Run in a local Docker container:
 <blockquote>
     The interface to the environment running in a local container is the Visual Studio Code application.
         <a target="_blank" href="./.assets/resources/local_install.md">This page</a> will provide instructions for installing the applications for a local environment.
