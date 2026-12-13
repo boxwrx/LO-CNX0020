@@ -7,6 +7,7 @@ WORKDIR /workspace
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     jq \
+    wget \
     unzip \
     ca-certificates \
     python3-tk \

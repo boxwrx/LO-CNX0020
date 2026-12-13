@@ -1,5 +1,8 @@
 {
     "name": "LO-CNX0020",
     "version": "1.0.0",
-    "description": "Development environment for LO-CNX0020"
+    "description": "Development environment for LO-CNX0020",
+    "dependencies": {
+        "nltk": "^0.0.1"
+    }
 }

@@ -19,5 +19,5 @@
             }
         }
     },
-    "postCreateCommand": "python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e ."
+    "postCreateCommand": "project_dir=\"$PWD\" && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && cd \"$HOME\" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && \"$project_dir/.venv/bin/python\" -c \"import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')\""
 }

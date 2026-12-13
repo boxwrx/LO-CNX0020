@@ -51,8 +51,8 @@ This README file will be displayed again in the virtual sandbox:
 
 ### Lesson 2
 
-1. Modify activity 2-1:
-    Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
+#### Activity 2-1
+1. Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
     You are already using the virtual computer here in VS Code.
     The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
 1. 2-c: The instructions to "select" mean expand the CSDP folder and the ETL folder under it.
@@ -68,7 +68,10 @@ This README file will be displayed again in the virtual sandbox:
     ![Select Kernel Kernel](./.assets/images//vscode-select-kernel-kernel.png)
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
 1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
-    Instead, locate the file in the *Explorer* panel and open it in VS Code.
+    Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
+
+#### Activity 2-7
+1. 7-b: `/home/student` does not exist in the sandbox; use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
 
 ### Lesson 8
 #### Activity 8-2
@@ -111,7 +114,7 @@ Pick the one which best serves your needs:
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› project_dir="$PWD" && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "$project_dir/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')"<br><br>
         <li>Watch the spinner at the left of the command line, when it is spinning the command is still running.
             There may be a prompt saying the post-installation command is finished, asking you to press any key.
             Or it may simply reset the terminal window resets to an empty command prompt that begins with <code>((.venv) )</code>,
@@ -163,7 +166,7 @@ Pick the one which best serves your needs:
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› project_dir="$PWD" && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "$project_dir/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')"<br><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>
