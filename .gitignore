@@ -8,5 +8,6 @@
 **/*.jar
 **/*.war
 **/*.ear
+**/.devcontainer/devcontainer-lock.json
 **/.DS_STORE
 **/TODO.*

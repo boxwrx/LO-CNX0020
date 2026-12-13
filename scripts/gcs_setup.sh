@@ -12,10 +12,10 @@ echo "Initializing setup..." | tee ${pwd}/scripts/setup.log
 mkdir -p ~/Downloads ~/.cloudshell
 touch ~/.cloudshell/no-apt-get-warning  # Suppress the CS ephemeral environment warning
 
-# Add noVNC and python3-tk to the Linux environment.
+# Add required Linux packages.
 
 sudo apt-get update
-sudo apt-get install -y xvfb x11vnc novnc python3-tk
+sudo apt-get install -y python3-tk
 
 # Add VS Code extensions (if they are not alreay there). This is installing from a persistent workspace, so
 # the extensions are installed for the cloud shell and will persist across sessions.
@@ -28,13 +28,5 @@ fi
 
 echo "Creating Python virtual environment..." | tee -a ${pwd}/scripts/setup.log
 $(python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -e .) | tee -a ${pwd}/scripts/setup.log
-
-# Launch noVNC form remote desktop viewing of the virtual environment. To view this click the click the Web Preview button at the top right of
-# the Cloud Shell window and choose Preview on port 8080. Then add /vnc.html to the end of the URL and click Connect.
-
-Xvfb :1 -screen 0 1280x800x24 &
-export DISPLAY=:1
-x11vnc -display :1 -nopw -forever -bg -localhost
-websockify --web /usr/share/novnc 8080 localhost:5900 &
 
 echo "Setup completed successfully." | tee -a ${pwd}/scripts/setup.log

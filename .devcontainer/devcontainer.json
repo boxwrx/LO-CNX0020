@@ -1,12 +1,5 @@
 {
     "name": "Python Devbox",
-    "features": {
-        "ghcr.io/devcontainers/features/desktop-lite:1": {}
-    },
-    "forwardPorts": [6080],
-    "portsAttributes": {
-        "6080": { "label": "Desktop (noVNC)" }
-    },
     "build": {
         "dockerfile": "Dockerfile"
     },
@@ -14,6 +7,7 @@
         "vscode": {
             "extensions": [
                 "ms-python.python",
+                "ms-toolsai.jupyter",
                 "charliermarsh.ruff",
                 "-ms-python.autopep8"
             ],
