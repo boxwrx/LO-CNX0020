@@ -42,11 +42,11 @@ Refer back to these modifications to the activity instructions after launching t
 1. In the remainder of the activities in the book ignore any instructins to open Jupyter Notebook, search for the *.ipynb* file, and open it.
     Instead, locate the file in the *Explorer* panel and open in in VS Code. 
 
-The environment is designed to be cloud-hosted or started in a local docker container.
-A virtual Python environment has been established at launch in the *.venv* folder, and the *settings.json* file
-with the VS Code configuration settings uses that as the default Python interpreter to this environment.
-
 ## Sandbox Instantiation
+
+The environment is designed to be cloud-hosted or started in a local docker container.
+A virtual Python environment will be established at launch in the *.venv* folder.
+The VS Code configuration file *settings.json* uses *.venv* as the default Python interpreter for the sandbox.
 
 There are three ways to initialize and use the development environment.
 Pick the one which best serves your needs:
