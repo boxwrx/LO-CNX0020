@@ -19,5 +19,5 @@
             }
         }
     },
-    "postCreateCommand": "python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && .venv/bin/python -m ipykernel install --user --name cnx0020 --display-name 'CNX0020 Python 3.12 (.venv)' && .venv/bin/python scripts/install_kernel_extension.py"
+    "postCreateCommand": "python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e ."
 }

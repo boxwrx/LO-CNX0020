@@ -33,6 +33,8 @@ and no requirement to install software on your local computer, and uses Visual S
 Refer back to these modifications to the activity instructions after launching the sandbox below.
 This README file will be displayed again in the virtual sandbox:
 
+### General Instructions
+
 1. The lesson folder names in the sandbox have been modified from the original course data folder names
     with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
     This was done to organize the lesson folders in the order they will appear in the activities.
@@ -42,18 +44,40 @@ This README file will be displayed again in the virtual sandbox:
 1. The activities refer to "/home/student/CDSP" throughout, but that folder has been moved to the
     "CDSP" folder at the root of this project.
     Ignore "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
+
+### Lesson 1
+
 1. Follow the instructions for Activity 1-1, 1-2, and 1-3 as they stand.
+
+### Lesson 2
+
 1. Modify activity 2-1:
     Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
     You are already using the virtual computer here in VS Code.
     The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
-1. In 2-c the instructions to "select" mean expand the CSDP folder and the ETL folder under it.
-1. In 2-d double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
+1. 2-c: The instructions to "select" mean expand the CSDP folder and the ETL folder under it.
+1. 2-d: double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
     will open them, but they will automatically close if you open another file.
     Double-click tells VS Code to keep the file open until you close it.
+1. 2-e: Ignore these instructions. Click on the three ellipses at the top of the Jupyter Notebook page in VS Code to expand the context menu.
+    Click the *Line Numbers* option.
+1. In step 3-b, running the cell will require you to select a Python kernel.
+    In the popup choose <i>Python environments</i>:<br>
+    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel.png)<br>
+    then select the environment that begins with </i>.venv</i>:<br>
+    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel-kernel.png)
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
 1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
-    Instead, locate the file in the *Explorer* panel and open it in VS Code. 
+    Instead, locate the file in the *Explorer* panel and open it in VS Code.
+
+### Lesson 8
+#### Activity 8-2
+1. Step 7: The instructions forget to tell you to click the run button for the cell and launch the website.
+    Launch it now.
+    VS Code will prompt you that the port has been opened and to visit the website:<br>
+    You can also get to the website via the link in the terminal window, or the URL for port 5000 in the *Ports* window.
+1. Step 8: Ignore these instructions.
+    The run cell option has changed to a square stop button, click on it to stop the website.
 
 ## Sandbox Instantiation
 
@@ -73,20 +97,28 @@ Pick the one which best serves your needs:
     <ol>
         <li>Scroll up and click the <i>code</i> button at the top of the repository.</li>
         <li>Select the <i>Cloud</i> tab, and underneath that the <i>Codespaces</i> section.</li>
-        <li>Click the button to <i>Create codespace on main</i>.</li>
+        <li>If it shows the green button to <i>Create codespace on main</i> click it, or click the "+" on the Codespace bar.</li>
         <li>In the new browser tab wait for the Codespace to be built.
-            When the poup asking if you trust the authors appears, allow it.</li>
+            It will take a minimum of three to five minutes.
+            A popup will appear poup asking if you trust the authors:<br>
+            <img alt="VS Code Trust Authors" src="./.assets/images/vscode-trust-authors.png" /><br>
+            Click the "Trust Folder & Continue" button.</li>
+        <li>You may see a "toast" window (a popup at the lower right) complaining about the selected python:<br>
+            <img alt="VS Code Invalid Python" src="./.assets/images/vscode-invalid-python.png" /><br>
+            Ignore it, this is fixed next.</br>
+        <li>The post-installation commands will start in an embedded terminal at the bottom of the VS Code window.
+                Wait for the post-installation command to complete running before proceeding:<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+        <li>Watch the spinner at the left of the command line, when it is spinning the command is still running.
+            There may be a prompt saying the post-installation command is finished, asking you to press any key.
+            Or it may simply reset the terminal window resets to an empty command prompt that begins with <code>((.venv) )</code>,
+            indicating the Python virtual environment is enabled and selected.</li>
     </ol>
-    Wait for the post-installation command in the embedded terminal window at the bottom of VS Code to complete running before proceeding:<br><br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && .venv/bin/python scripts/install_kernel_extension.py<br><br>
-    When that finishes the terminal prompts will disappear.
-    You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
-    environment is enabled and selected.<br><br>
     Work performed in the Codespace will persist until Codespace is deleted.<br><br>
-    The documentation for GitHub Codespaces begins here: <a href="https://docs.github.com/en/codespaces">https://docs.github.com/en/codespaces</a>.
+    If you are interested in learning more about GitHub Codespaces the documentation begins here: <a href="https://docs.github.com/en/codespaces">https://docs.github.com/en/codespaces</a>.
 </blockquote><br>
 
 ### <sup>&#9313;</sup> Run in a virtual Google Cloud Shell:
@@ -131,7 +163,7 @@ Pick the one which best serves your needs:
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && .venv/bin/python scripts/install_kernel_extension.py<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>

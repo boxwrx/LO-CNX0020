@@ -9,6 +9,8 @@
         "*.md": "vscode.markdown.preview.editor"
     },
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "jupyter.kernelSpec": "python3",
+    "jupyter.defaultKernelName": "python3",
     "[jupyter]": {
         "editor.defaultFormatter": "ms-python.python"
     },
