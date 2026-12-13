@@ -75,9 +75,17 @@ Pick the one which best serves your needs:
         <li>Select the <i>Codespaces</i> tab.</i>
         <li>Click the button to <i>Create codespace on main</i>.</li>
     </ol>
+    Wait for the post-installation command in the embedded terminal window at the bottom of VS Code to complete running before proceeding:<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+    When that finishes the terminal prompts will disappear.
+    You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
+    environment is enabled and selected.<br><br>
     Work performed in the Codespace will persist until Codespace is deleted.<br><br>
     The documentation for GitHub Codespaces begins here: <a href="https://docs.github.com/en/codespaces">https://docs.github.com/en/codespaces</a>.
-    </blockquote><br>
+</blockquote><br>
 
 ### <sup>&#9313;</sup> Run in a virtual Google Cloud Shell:
 <blockquote>
@@ -103,7 +111,7 @@ Pick the one which best serves your needs:
     By the way, if you delete a workspace folder from $HOME/cloudshell_open and then relaunch cloud shell, you will get a "Workspace not found" error.
     Delete workspaces when you are finished to conserve storage space.<br><br>
     The documentation for Google Cloud Shell begins here: <a href="https://docs.cloud.google.com/shell/docs">https://docs.cloud.google.com/shell/docs</a>.
-    </blockquote>
+</blockquote>
 
 ### <sup>&#9314;</sup> Run in a local Docker container:
 <blockquote>
@@ -117,6 +125,14 @@ Pick the one which best serves your needs:
         <li>or use the menu item <code>View &rarr; Command Palette...</code> and select the <code>Dev Containers: Reopen in Container</code>
             command to manually launch the project in a local Docker container.</li>
     </ol>
+    Wait for the post-installation command in the embedded terminal window at the bottom of VS Code to complete running before proceeding:<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e .<br><br>
+    When that finishes the terminal prompts will disappear.
+    You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
+    environment is enabled and selected.<br><br>
     The repository is linked to the Docker container.
         Any work performed in the container will persist in the repository.<br><br>
     If more details are desired there are several documentation paths to understanding this setup; Docker, Docker Desktop, and integrating a dev container with VS Code:<br>
@@ -125,4 +141,4 @@ Pick the one which best serves your needs:
         <li>Docker Desktop: <a href="https://docs.docker.com/desktop/">https://docs.docker.com/desktop/</a></li>
         <li>VS Code and dev containers: <a href="https://code.visualstudio.com/docs/devcontainers/containers">https://code.visualstudio.com/docs/devcontainers/containers</a></li>
     </ol>
-    </blockquote><br>
+</blockquote><br>
