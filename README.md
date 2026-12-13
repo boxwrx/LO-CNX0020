@@ -56,13 +56,13 @@ Pick the one which best serves your needs:
     A Codespace is a Docker cotnainer running in a Debian Linux virtual computer at GitHub.
     You must be signed onto a personal GitHub account to launch the Codespace.
     Do not use an enterprise account, it may be restricted for running Codespace, or GitHub may charge the account for the Codespace.<br><br>
-    If you are looking at this repository open in GitHub follow these steps:<br>
+    If you are looking at this repository open in GitHub follow these steps:<br><br>
     <ol>
         <li>Scroll up and click the <i>code</i> button at the top of the repository.</li>
         <li>Select the <i>Codespaces</i> tab.</i>
         <li>Click the button to <i>Create codespace on main</i>.</li>
     </ol>
-    <br>Work performed in the Codespace will persist until Codespace is deleted.<br><br>
+    Work performed in the Codespace will persist until Codespace is deleted.<br><br>
     The documentation for GitHub Codespaces begins here: <a href="https://docs.github.com/en/codespaces">https://docs.github.com/en/codespaces</a>.
     </blockquote><br>
 
@@ -71,7 +71,7 @@ Pick the one which best serves your needs:
     A Cloud Shell is a Debian Linux virtual computer hosted at Google.
     You must be signed onto Google with a personal account to launch the virtual computer.
     Do not use an enterprise account, it may be restricted for running a Cloud Shell, or Google may charge the account for the Cloud Shell usage.<br><br>
-    After clicking on the link below, once the cloud shell starts in a new browser tab follow these instructions:<br>
+    After clicking on the link below, once the cloud shell starts in a new browser tab follow these instructions:<br><br>
     <ol>
         <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Continue</i>.</li>
         <li>If an <i>Authorize Cloud Shell</i> dialog appears click <i>Authorize</i>.</li>
@@ -96,7 +96,7 @@ Pick the one which best serves your needs:
 <blockquote>
     The interface to the environment running in a local container is the Visual Studio Code application.
         <a target="_blank" href="./.assets/resources/local_install.md">This page</a> will provide instructions for installing the applications for a local environment.
-        Follow these steps to launch the sandbox:<br>
+        Follow these steps to launch the sandbox:<br><br>
     <ol>
         <li>Clone this project from GitHub onto a local computer with Docker available.</li>
         <li>Open the folder in VS Code.</li>
@@ -104,7 +104,7 @@ Pick the one which best serves your needs:
         <li>or use the menu item <code>View &rarr; Command Palette...</code> and select the <code>Dev Containers: Reopen in Container</code>
             command to manually launch the project in a local Docker container.</li>
     </ol>
-    <br>The repository is linked to the Docker container.
+    The repository is linked to the Docker container.
         Any work performed in the container will persist in the repository.<br><br>
     If more details are desired there are several documentation paths to understanding this setup; Docker, Docker Desktop, and integrating a dev container with VS Code:<br>
     <ol type="a">
