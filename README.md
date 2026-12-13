@@ -5,21 +5,23 @@
 ![Logical Operations](./.assets/images/logical-operations.png)
 <div align="right">
     <img alt="Box Works" src="./.assets/images/box-small.png" />
-    Built by <a href="https://github.com/boxwrx">Box Works</a> for Logical Operations.
+    This lab environment has been built by <a href="https://github.com/boxwrx">Box Works</a> for Logical Operations.
 </div>
 
 # CNX0020: CertNexus Certified Data Science Practioner
 
-This Python-based course sandbox is derived from the Box Works Python sandbx and configured to support the 
-Logical Operations *Cerfified Data Science Practitioner Course* course.
+This Python-based course environment is derived from the Box Works Python sandbox and configured to support the 
+Logical Operations *Certified Data Science Practitioner* course.
 It is a sandbox for playing with Python in Linux.
-The course labs are in Jupyter Notebooks.
-The data files for the course are present in the project directory under the CNX0020Data folder.
+The lesson activities are performed in Jupyter Notebooks.
+The data files for the activities are loaded in the project directory under the CDSP folder.
 
 The CNX0020 course book assumes the student will launch an [Oracle VirtualBox](https://www.virtualbox.org/) virtual computer on their local computer and
 launch the Jupyter notebooks in that environment.
 Using the supplied VirtualBox image may not work in several situations:
+
 * Administrative access to the local computer is restricted and VirtualBox may not be installed.
+
 * The local computer does not have sufficient CPU or memory resources to run VirtualBox.
 * The local computer may be an ARM64 platform and the Intel-based course image is not supported.
 
@@ -28,19 +30,30 @@ and no requirement to install software on your local computer, and uses Visual S
 
 ## Modified Activity Instructions
 
-Refer back to these modifications to the activity instructions after launching the sandbox:
+Refer back to these modifications to the activity instructions after launching the sandbox below.
+This README file will be displayed again in the virtual sandbox:
 
-1. Follow the instructions for Activity 1-, 1-2, and 1-3 as they stand.
+1. The lesson folder names in the sandbox have been modified from the original course data folder names
+    with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
+    This was done to organize the lesson folders in the order they will appear in the activities.
+    In the activity instructions "/home/student/CDSP/ETL" becomes "/home/student/02-1 ETL" in this workspace.
+    Compensate for this while performing the activites.
+
+1. The activities refer to "/home/student/CDSP" throughout, but that folder has been moved to the
+    "CDSP" folder at the root of this project.
+    Ignore "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
+1. Follow the instructions for Activity 1-1, 1-2, and 1-3 as they stand.
 1. Modify activity 2-1:
-    Skip steps 1 through 2-a.
+    Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
+    You are already using the virtual computer here in VS Code.
     The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
-1. In step 2-b the CDSP folder location changes from /home/student to the root of this project.
-    Locate the folder in the VS Code *Explorer* panel.
-1. In 2-c, expand the CSDP folder and the ETL folder under it.
-1. In 2-d, click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it.
+1. In 2-c the instructions to "select" mean expand the CSDP folder and the ETL folder under it.
+1. In 2-d double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
+    will open them, but they will automatically close if you open another file.
+    Double-click tells VS Code to keep the file open until you close it.
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
-1. In the remainder of the activities in the book ignore any instructins to open Jupyter Notebook, search for the *.ipynb* file, and open it.
-    Instead, locate the file in the *Explorer* panel and open in in VS Code. 
+1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
+    Instead, locate the file in the *Explorer* panel and open it in VS Code. 
 
 ## Sandbox Instantiation
 

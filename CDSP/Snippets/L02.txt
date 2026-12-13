@@ -1,0 +1,377 @@
+# -------[ "Activity 2-1" ]
+# -------[ "Load a CSV file as a DataFrames" ]---------------------------------------------------------
+
+complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+
+
+# -------[ "Preview the tirst three rows of the data" ]------------------------------------------------
+
+complaints_data.head(n = 3)
+
+
+# -------[ "Activity 2-2" ]
+# -------[ "Create a connection to the SQLite database" ]----------------------------------------------
+
+conn = sqlite3.connect('../data/user_data.db')
+conn
+
+
+# -------[ "Read the users data" ]---------------------------------------------------------------------
+
+# Write a query that selects everything from the users table.
+
+query = 'SELECT * FROM users'
+
+
+# Read the query into a DataFrame.
+
+users = pd.read_sql(query, conn)
+
+# Preview the data.
+
+users.head()
+
+
+# Check the shape of the data.
+
+users.shape
+
+
+# -------[ "Read the device data" ]--------------------------------------------------------------------
+
+query = 'SELECT * FROM device'
+
+device = pd.read_sql(query, conn)
+
+device.head()
+
+transactions.shape
+
+
+# -------[ "Aggregate the transactions data" ]---------------------------------------------------------
+
+# Aggregate data on the number of transactions and the total amount.
+
+query = '''SELECT user_id, 
+                  COUNT(*) AS number_transactions, 
+                  SUM(amount_usd) AS total_amount_usd 
+           FROM transactions 
+           GROUP BY user_id'''
+
+transactions_agg = pd.read_sql(query, conn)
+
+transactions_agg.head()
+
+
+transactions_agg.shape
+
+
+# -------[ "Activity 2-3" ]
+# -------[ "Merge the device table with the users data" ]----------------------------------------------
+
+# Do a left join, as all users in the users table are of interest.
+
+query = '''SELECT left_table.*,           
+                  right_table.device       
+           FROM users AS left_table         
+           LEFT JOIN device AS right_table   
+             ON left_table.user_id = right_table.user_id'''
+
+users_w_device = pd.read_sql(query, conn)
+
+
+users_w_device.head(n = 3)
+
+
+users_w_device.shape
+
+
+# -------[ "Close the database connection" ]-----------------------------------------------------------
+
+conn.close()
+
+
+
+# -------[ "Merge users_w_device with transactions_agg" ]----------------------------------------------
+
+# Do a right join so users won't be lost.
+
+users_w_devices_and_transactions = \
+transactions_agg.merge(users_w_device,
+                       on = 'user_id', how = 'right')
+
+users_w_devices_and_transactions.head()
+
+
+# Make sure number of rows is equal to users_w_devices table.
+
+users_w_devices_and_transactions.shape
+
+
+# -------[ "Activity 2-4" ]
+# -------[ "Identify here age is greater than 150" ]--------------------------------------------------
+
+users_w_devices_and_transactions[users_w_devices_and_transactions.age > 150]
+
+
+# -------[ "Drop incorrect data" ]--------------------------------------------------------------------
+
+users_cleaned = \
+users_w_devices_and_transactions[users_w_devices_and_transactions.age < 150]
+
+users_cleaned.shape
+
+
+# -------[ "Identify potentially more erroneous data" ]-----------------------------------------------
+
+# Compare age to device.
+
+pd.crosstab(users_cleaned['age'], users_cleaned['device'])
+
+
+# -------[ "Activity 2-5" ]
+# -------[ "Identify data types that need correcting" ]-----------------------------------------------
+
+users_cleaned.info()
+
+
+users_cleaned.default.value_counts()
+
+
+# -------[ "Convert the relevant variables to a Boolean type" ]---------------------------------------
+
+users_cleaned_1 = users_cleaned.copy()  # Work with a new object.
+
+users_cleaned_1.default = \
+users_cleaned_1.default.map(dict(yes = 1, no = 0)).astype(bool)
+
+users_cleaned_1.default.value_counts()
+
+
+# Do the same for the other Boolean variables.
+
+bool_vars = ['housing', 'loan', 'term_deposit']
+
+for var in bool_vars:
+    users_cleaned_1[var] = \
+    users_cleaned_1[var].map(dict(yes = 1, no = 0)).astype(bool)
+
+    print(f'Converted {var} to Boolean.')
+
+
+users_cleaned_1.info()
+
+
+# -------[ "Convert date_joined to a datetime format" ]----------------------------------------------
+
+users_cleaned_2 = users_cleaned_1.copy()  # Work with a new object.
+
+users_cleaned_2['date_joined'] = \
+pd.to_datetime(users_cleaned_2['date_joined'],
+               format = '%Y-%m-%d')
+
+
+users_cleaned_2.info()
+
+
+# -------[ "Activity 2-6" ]
+# -------[ "Identity all duplicated data" ]----------------------------------------------------------
+
+duplicated_data = \
+users_cleaned_2[users_cleaned_2.duplicated(keep = False)]
+
+duplicated_data = \
+duplicated_data.sort_values(by = list(duplicated_data.columns))
+
+print('Number of rows with duplicated data:',
+      duplicated_data.shape[0])
+
+
+duplicated_data
+
+
+# -------[ "Remove the duplicated data" ]------------------------------------------------------------
+
+users_cleaned_final = \
+users_cleaned_2[~users_cleaned_2.duplicated()]
+
+users_cleaned_final[users_cleaned_final['user_id'] == \
+'cba59442-af3c-41d7-a39c-0f9bffba0660']
+
+
+users_cleaned_final.shape
+
+
+# -------[ "Activity 2-7" ]
+# -------[ "Read and Preview the text data" ]--------------------------------------------------------
+
+complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+
+complaints_data.head()
+
+
+# -------[ "Check the shape of the data" ]-----------------------------------------------------------
+
+complaints_data.shape
+
+
+# -------[ "Retrieve information about the data" ]---------------------------------------------------
+
+complaints_data.info()
+
+
+complaints_data.Issue.value_counts()
+
+
+complaints_data['Company response to consumer'].value_counts()
+
+
+# -------[ "Extract a subset of data to consider only consumer complaints" ]-------------------------
+
+print('Number of users with no complaints data:',
+      complaints_data['Consumer complaint narrative'].isnull().sum())
+
+
+# Remove records with missing complaint narratives.
+
+text_data = complaints_data[~complaints_data \
+                            ['Consumer complaint narrative'].isnull()] \
+                           [['user_id', 'Consumer complaint narrative']]
+
+text_data.head(n = 3)
+
+
+text_data.shape
+
+
+# -------[ "Preview an example of the consumer complaints" ]-----------------------------------------
+
+sample_text = text_data['Consumer complaint narrative'].iloc[0]
+sample_text
+
+
+# -------[ "Tokenize the sample text into sentences" ]-----------------------------------------------
+
+document = nlp(sample_text)
+
+
+for sentence in document.sents:
+    print(sentence)
+
+
+# -------[ "Tokenize the sentences into words" ]-----------------------------------------------------
+
+for token in sentence:
+    print(token.text)
+
+
+# -------[ "Identify the parts of speech for each token" ]-------------------------------------------
+
+pos = []
+
+for token in sentence:
+    pos.append({'Word': token,
+                'Part of Speech': token.pos_
+               })
+
+pd.DataFrame(pos)
+
+
+# -------[ "Identify stop words" ]-------------------------------------------------------------------
+
+stop = []
+
+for token in sentence:
+    stop.append({'Word': token,
+                 'Stop Word?': token.is_stop
+               })
+
+pd.DataFrame(stop)
+
+
+# -------[ "Stem the text" ]-------------------------------------------------------------------------
+
+stemmer = SnowballStemmer(language = 'english')
+
+for token in word_tokenize(text):
+    print(token, '-->', stemmer.stem(token))
+
+
+# -------[ "Lemmatize the text" ]--------------------------------------------------------------------
+
+parsed_text = nlp(text)
+
+for token in parsed_text:
+    print(token, '-->', token.lemma_)
+
+
+# -------[ "Transform the text" ]--------------------------------------------------------------------
+
+# Apply transformation to sample.
+
+spacy_cleaner(sample_text)
+
+
+# Compare to sample before transformation.
+
+sample_text
+
+
+# Apply transformation to entire dataset.
+
+text_data['consumer_complaints_cleaned'] = \
+text_data['Consumer complaint narrative'].apply(lambda x: spacy_cleaner(x))
+
+text_data.head(n = 3)
+
+
+# -------[ "Activity 2-8" ]
+# -------[ "Load data into an SQL database" ]--------------------------------------------------------
+
+conn = sqlite3.connect('users_data_cleaned.db')
+
+users_cleaned_final.to_sql('users_cleaned_final',
+                           conn,
+                           if_exists = 'replace',
+                           index = False)
+
+
+# -------[ "Confirm that data was loaded into the database" ]----------------------------------------
+
+query = 'SELECT * FROM users_cleaned_final'
+
+pd.read_sql(query, conn).head()
+
+
+# -------[ "Close the database connection" ]---------------------------------------------------------
+
+conn.close()
+
+
+# -------[ "Activity 2-9" ]
+# -------[ "Write the DataFrame as a Pickle file" ]--------------------------------------------------
+
+users_cleaned_final.to_pickle('users_data_cleaned.pickle')
+
+
+# -------[ "Confirm that the data was written to the Pickle file" ]----------------------------------
+
+pd.read_pickle('users_data_cleaned.pickle').head()
+
+
+pd.read_pickle('users_data_cleaned.pickle').info()
+
+
+# -------[ "Activity 2-10" ]
+# -------[ "Write the data to a CSV file" ]----------------------------------------------------------
+
+users_cleaned_final.to_csv('users_data_cleaned.csv',
+                           index = False)
+
+
+# -------[ "Confirm that the data was written to a CSV file" ]---------------------------------------
+
+pd.read_csv('users_data_cleaned.csv').head()
+
+
+pd.read_csv('users_data_cleaned.csv').info()

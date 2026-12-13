@@ -1,0 +1,176 @@
+# -------[ "Activity 7-1" ]
+# -------[ "Load and preview the data" ]---------------------------------------------------------------
+
+users_data = pd.read_pickle('../data/users_data_final.pickle')
+
+users_data.head(n = 5)
+
+
+# -------[ "Check the shape of the data" ]-------------------------------------------------------------
+
+users_data.shape
+
+
+# -------[ "Check the data types" ]--------------------------------------------------------------------
+
+users_data.info()
+
+
+# -------[ "Filter by demographics data" ]-------------------------------------------------------------
+
+users_data_demographics = \
+users_data.filter(regex = 'education|job|age|single')
+
+users_data_demographics.head(n = 3)
+
+
+# -------[ "Scale the data" ]--------------------------------------------------------------------------
+
+users_data_demographics.describe()
+
+
+# -------[ "Generate the clusters" ]-------------------------------------------------------------------
+
+y_kmeans = kmeans.predict(users_data_scaled)
+
+results = pd.DataFrame(users_data_demographics)
+results.insert(0, 'cluster', y_kmeans)
+results.head()
+
+
+# -------[ "Visualize the number of users in each cluster" ]-------------------------------------------
+
+cluster_bar(y_kmeans)
+
+
+# -------[ "Filter the data by education and scale it" ]-----------------------------------------------
+
+users_data_reduced = users_data.filter(regex = 'education')
+users_data_reduced.head(n = 3)
+
+
+# -------[ "Train a hierarchical clustering model" ]---------------------------------------------------
+
+agglom = AgglomerativeClustering(n_clusters = n_clusters,
+                                 affinity = 'euclidean',
+                                 linkage = 'single')
+
+agglom.fit(users_data_reduced_scaled)
+y_agglom = agglom.fit_predict(users_data_reduced_scaled)
+
+results['cluster'] = y_agglom
+results.head()
+
+
+cluster_bar(y_agglom)
+
+
+# -------[ "Adjust the number of clusters in the k-means clustering model" ]---------------------------
+
+n_clusters = 10
+
+kmeans = KMeans(n_clusters = n_clusters, random_state = 10)
+
+kmeans.fit(users_data_scaled)
+
+
+# -------[ "Examine the results" ]---------------------------------------------------------------------
+
+y_kmeans = kmeans.predict(users_data_scaled)
+
+results['cluster'] = y_kmeans
+results.head()
+
+
+cluster_bar(y_kmeans)
+
+
+# -------[ "Load the PCA-reduced demographics data" ]--------------------------------------------------
+
+pca_df = pd.read_pickle('../data/users_data_demo_pca.pickle')
+
+pca_df = pd.concat([pca_df, pd.DataFrame(y_kmeans)], axis = 1). \
+rename(columns = {0: 'cluster'})
+
+pca_df
+
+
+# -------[ "Visualize the clusters on the reduced data" ]----------------------------------------------
+
+cmap = sns.color_palette('tab10', n_colors = n_clusters, desat = .5)
+
+sns.scatterplot(x = 'PCA1', y = 'PCA2',
+                hue = 'cluster', data = pca_df[::25],
+                palette = cmap, legend = True)
+
+plt.title('k-Means Clustering with 2 Dimensions');
+
+
+# -------[ "Use the elbow method to determine the optimal number of clusters" ]------------------------
+
+elbow = KElbowVisualizer(kmeans, k = (1, 20))
+elbow.fit(users_data_scaled)
+elbow.poof();
+
+
+# -------[ "Use silhouette analysis to determine the optimal number of clusters" ]---------------------
+
+silhouette = SilhouetteVisualizer(KMeans(12, random_state = 10))
+silhouette.fit(users_data_scaled)
+silhouette.poof();
+
+
+print('Number of clusters: ', silhouette.n_clusters_)
+print('Silhouette score:   ', silhouette.silhouette_score_)
+
+
+# -------[ "Try a different number of clusters and compare the silhouette scores" ]--------------------
+
+silhouette = SilhouetteVisualizer(KMeans(20, random_state = 10))
+silhouette.fit(users_data_scaled)
+silhouette.poof();
+
+
+print('Number of clusters: ', silhouette.n_clusters_)
+print('Silhouette score:   ', silhouette.silhouette_score_)
+
+
+# -------[ "Retrain the k-means model on the optimal number of clusters" ]-----------------------------
+
+n_clusters = 12
+
+kmeans = KMeans(n_clusters = n_clusters, random_state = 10)
+
+kmeans.fit(users_data_scaled)
+
+
+# -------[ "Generate the clusters and the number of users in each cluster" ]---------------------------
+
+y_kmeans = kmeans.predict(users_data_scaled)
+
+results['cluster'] = y_kmeans
+results.head()
+
+
+cluster_bar(y_kmeans)
+
+
+# -------[ "Compare two different clusters" ]----------------------------------------------------------
+
+cluster_0 = results[results.cluster == 0]
+cluster_0.describe()
+
+
+sns.countplot(cluster_0, x = 'age_group_encoded');
+
+
+cluster_6 = results[results.cluster == 6]
+cluster_6.describe()
+
+
+sns.countplot(cluster_6, x = 'age_group_encoded');
+
+
+# -------[ "Save the best model" ]---------------------------------------------------------------------
+
+pickle.dump(kmeans, open('kmeans.pickle', 'wb'))

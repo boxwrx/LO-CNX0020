@@ -1,0 +1,258 @@
+# -------[ "Activity 6-1" ]
+# -------[ "Load and preview the data" ]---------------------------------------------------------------
+
+users_data = pd.read_pickle('../data/users_data_final.pickle')
+
+users_data.head(n = 5)
+
+
+# -------[ "Check the shape of the data" ]-------------------------------------------------------------
+
+users_data.shape
+
+
+# -------[ "Check the data types" ]--------------------------------------------------------------------
+
+users_data.info()
+
+
+# -------[ "Explore the distribution of the target variable" ]-----------------------------------------
+
+users_data.total_amount_usd.describe()
+
+
+users_data.total_amount_usd.hist()
+plt.title('Distribution of total_amount_usd');
+
+
+sns.boxplot(users_data.total_amount_usd, orient = 'h');
+
+
+# -------[ "Identify and remove the outliers" ]--------------------------------------------------------
+
+q1 = np.percentile(users_data.total_amount_usd, 25)
+q3 = np.percentile(users_data.total_amount_usd, 75)
+iqr = q3 - q1
+
+lb = q1 - 1.5 * iqr
+ub = q3 + 1.5 * iqr
+
+print('Lower bound:', round(lb, 2))
+print('Upper bound:', round(ub, 2))
+
+
+print('Number of users with total_amount_usd greater than UB:',
+      users_data[(users_data.total_amount_usd >= ub)].shape[0])
+print('Number of users with total_amount_usd lower than LB:  ',
+      users_data[(users_data.total_amount_usd <= lb)].shape[0])
+
+
+users_data_wout_outliers = \
+users_data[(users_data.total_amount_usd < ub) \
+           & (users_data.total_amount_usd > lb)]
+
+users_data_wout_outliers.shape
+
+
+# -------[ "Explore the dataset with the outliers removed" ]-------------------------------------------
+
+users_data_wout_outliers.describe()
+
+
+plt.title('Distribution of total_amount_usd')
+users_data_wout_outliers.total_amount_usd.hist();
+
+
+# -------[ "Split the data into target and features" ]-------------------------------------------------
+
+target_data = users_data_wout_outliers.total_amount_usd 
+features = users_data_wout_outliers.drop(['user_id', 'total_amount_usd'],
+                                         axis = 1)
+
+
+# -------[ "Split the data into train and test sets" ]-------------------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(features, 
+                                                    target_data,
+                                                    test_size = 0.3)
+
+
+print('Training-data features: ', X_train.shape)
+print('Training-data target:   ', y_train.shape)
+
+
+# -------[ "Check the distribution of the test data" ]-------------------------------------------------
+
+print('Test-data features: ', X_test.shape)
+print('Test-data target:   ', y_test.shape)
+
+
+y_test.describe()
+
+
+# -------[ "Train a linear regression model" ]---------------------------------------------------------
+
+linreg = LinearRegression()
+linreg.fit(X_train, y_train)
+
+
+# -------[ "Make predictions using the linear regression model" ]--------------------------------------
+
+linreg_y_pred = linreg.predict(X_test) 
+
+
+results = pd.concat([y_test.iloc[:5], X_test.iloc[:5]], axis = 1)
+results.insert(1, 'total_pred', linreg_y_pred[:5].round(2))
+results
+
+
+# -------[ "Obtain the linear regression model's score" ]----------------------------------------------
+
+r2_score(y_test, linreg_y_pred)
+
+
+# -------[ "Train a decision-tree model" ]-------------------------------------------------------------
+
+reg_tree = DecisionTreeRegressor()
+reg_tree.fit(X_train, y_train)
+
+
+# -------[ "Make predictions using the decision-tree model" ]------------------------------------------
+
+reg_tree_y_pred = reg_tree.predict(X_test)
+
+
+results['total_pred'] = reg_tree_y_pred[:5]
+results
+
+
+# -------[ "Obtain the decision-tree model's score" ]--------------------------------------------------
+
+r2_score(y_test, reg_tree_y_pred)
+
+
+# -------[ "Visualize the decision tree" ]-------------------------------------------------------------
+
+fig = plt.figure(figsize = (25, 20))
+_ = tree.plot_tree(reg_tree, 
+                   feature_names = list(X_train.columns),
+                   max_depth = 2,
+                   filled = True)
+
+
+# -------[ "Train a random-forest model" ]-------------------------------------------------------------
+
+rf = RandomForestRegressor()
+rf.fit(X_train, y_train)
+
+
+# -------[ "Make predictions using the random-forest model" ]------------------------------------------
+
+rf_y_pred = rf.predict(X_test)
+
+
+results['total_pred'] = rf_y_pred[:5]
+results
+
+
+# -------[ "Obtain the random-forest model's score" ]--------------------------------------------------
+
+r2_score(y_test, rf_y_pred)
+
+
+# -------[ "Train a gradient-boosting model" ]---------------------------------------------------------
+
+xgb = XGBRegressor()
+xgb.fit(X_train, y_train)
+
+
+# -------[ "Make predictions using the gradient-boosting model" ]--------------------------------------
+
+xgb_y_pred = xgb.predict(X_test)
+
+
+results['total_pred'] = xgb_y_pred[:5]
+results
+
+
+# -------[ "Obtain the gradient-boosting model's score" ]----------------------------------------------
+
+r2_score(y_test, xgb_y_pred)
+
+
+# -------[ "Define the parameter grid used to tune the linear regression model" ]----------------------
+
+param_grid = {'l1_ratio': [0.1, 0.5, 0.9],
+              'alpha': [0.0001, 0.01, 0.1],
+              'max_iter': [100, 1000, 10000]}
+
+print(param_grid)
+
+
+# -------[ "Perform a grid search for optimal elastic net hyperparameters" ]---------------------------
+
+model = ElasticNet()
+gs = GridSearchCV(estimator = model,
+                  param_grid = param_grid,
+                  n_jobs = -1,
+                  verbose = 2)
+
+gs.fit(X_train, y_train)
+
+
+print('Best R2 score:   ', round(gs.best_score_, 4))
+print('Best parameters: ', gs.best_params_)
+
+
+# -------[ "Define the parameter grid used to tune the decision-tree model" ]--------------------------
+
+param_grid = {'max_depth': [5, 10, 20],
+              'min_samples_split': [10, 100, 1000],
+              'min_samples_leaf': [10, 100, 1000]}
+
+print(param_grid)
+
+
+# -------[ "Perform a grid search for optimal decision-tree hyperparameters" ]-------------------------
+
+model = DecisionTreeRegressor()
+gs = GridSearchCV(estimator = model,
+                  param_grid = param_grid,
+                  n_jobs = -1,
+                  verbose = 2)
+
+gs.fit(X_train, y_train)
+
+
+print('Best R2 score:   ', round(gs.best_score_, 4))
+print('Best parameters: ', gs.best_params_)
+
+
+# -------[ "Plot the residuals" ]----------------------------------------------------------------------
+
+plt.figure(figsize = (12, 8))
+
+plt.plot(resid_df['record_num'], resid_df['total_amount_usd'],
+         color = 'red', linewidth = 5)
+plt.scatter(resid_df['record_num'], resid_df['total_pred'])
+
+plt.legend(['Actual', 'Predicted'])
+plt.title('Residual Plot')
+plt.ylabel('Total Amount (USD)')
+plt.xlabel('Customer Record Number')
+plt.show();
+
+
+# -------[ "Generate a feature-importance plot" ]------------------------------------------------------
+
+feature_importance_plot(xgb, X_train, 5)
+
+
+# -------[ "Plot learning curves" ]--------------------------------------------------------------------
+
+plot_learning_curves(xgb, X_train, y_train)
+
+
+# -------[ "Save the best model" ]---------------------------------------------------------------------
+
+pickle.dump(xgb, open('xgboost_regressor.pickle', 'wb'))
