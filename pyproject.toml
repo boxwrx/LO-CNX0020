@@ -21,11 +21,7 @@ dependencies = [
     "six==1.16.0",
     "spacy==3.7.2",
     "flask==2.2.2",
-    "werkzeug<3"
-]
-
-[dependency-groups]
-dev = [
+    "werkzeug<3",
     "ruff",
     "pytest>=7.0",
     "jupyter>=1.0.0",
