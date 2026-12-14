@@ -1,5 +1,5 @@
 [//]: # (README.md)
-[//]: # (Copyright © 2026 nTier Training. All rights reserved.)
+[//]: # (Copyright © 2026 Boxwrx. All rights reserved.)
 [//]: #
 
 ![Logical Operations](./.assets/images/logical-operations.png)

@@ -1,10 +1,16 @@
+[//]: # (README.md)
+[//]: # (Copyright © 2026 Boxwrx. All rights reserved.)
+[//]: #
 
-## Modified Activity Instructions
+![Logical Operations](../images/logical-operations.png)
+#### CNX0020: CertNexus Certified Data Science Practioner
+
+# Modified Activity Instructions
 
 Refer back to these modifications to the activity instructions after launching the sandbox below.
 This README file will be displayed again in the virtual sandbox:
 
-### General Instructions
+## General Instructions
 
 1. The lesson folder names in the sandbox have been modified from the original course data folder names
     with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
@@ -18,8 +24,8 @@ This README file will be displayed again in the virtual sandbox:
     
 1. Any lesson activities not addressed here should be completed as provided.
 
-### Lesson 2
-#### Activity 2-1
+## Lesson 2
+### Activity 2-1
 
 1. Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
     You are already using the virtual computer here in VS Code.
@@ -39,20 +45,20 @@ This README file will be displayed again in the virtual sandbox:
 1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
     Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
 
-#### Activity 2-7
+### Activity 2-7
 1. 7-b: `/home/student` does not exist in the sandbox.
     The starter file has been modified to use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
     No changes are required.
 
-### Lesson 4
+## Lesson 4
 ### Activity 4-3
 
 1. This activity reviews the code and output from a previous run.
     Feel free to use the *Clear All Outputs* buttn at the top of the window to reset the Notebook,
     and then run the cells yourself as you step through them.
 
-### Lesson 8
-#### Activity 8-2
+## Lesson 8
+### Activity 8-2
 
 1. 1-a: Skip.
 1. 1-b: Locate and open the file in the explorer window.
