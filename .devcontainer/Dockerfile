@@ -1,5 +1,5 @@
-# The pinned Python 3.12 image matches the project requirements.
-FROM mcr.microsoft.com/devcontainers/python:3.12-bookworm
+# The pinned Python 3.14 image provides the latest stable Python for the project.
+FROM mcr.microsoft.com/devcontainers/python:3.14-bookworm
 ENV DEBIAN_FRONTEND=noninteractive
 WORKDIR /workspace
 
