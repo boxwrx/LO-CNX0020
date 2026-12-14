@@ -32,9 +32,9 @@ This README file will be displayed again in the virtual sandbox:
     Click the *Line Numbers* option.
 1. In step 3-b, running the cell will require you to select a Python kernel.
     In the popup choose <i>Python environments</i>:<br>
-    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel.png)<br>
+    ![Select Kernel Kernel](../images//vscode-select-kernel.png)<br>
     then select the environment that begins with </i>.venv</i>:<br>
-    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel-kernel.png)
+    ![Select Kernel Kernel](../images//vscode-select-kernel-kernel.png)
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
 1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
     Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
