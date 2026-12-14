@@ -21,7 +21,7 @@ sudo apt-get install -y python3-tk unzip wget
 # the extensions are installed for the cloud shell and will persist across sessions.
 
 echo "Installing Visual Studio Code extensions..." | tee -a ${pwd}/scripts/setup.log
-if ! /google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss --install-extension ms-python.python >> ${pwd}/scripts/setup.log 2>&1; then
+if ! /google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss --install-extension ms-python.python ms-toolsai.jupyter -ms-python.autopep8 >> ${pwd}/scripts/setup.log 2>&1; then
     echo "Failed to install Visual Studio Code extension for Python." | tee -a ${pwd}/scripts/setup.log
     exit 1
 fi

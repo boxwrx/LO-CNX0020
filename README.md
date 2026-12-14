@@ -73,6 +73,11 @@ This README file will be displayed again in the virtual sandbox:
 #### Activity 2-7
 1. 7-b: `/home/student` does not exist in the sandbox; use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
 
+### Lesson 4
+### Activity 4-3
+
+1. 
+
 ### Lesson 8
 #### Activity 8-2
 1. Step 7: The instructions forget to tell you to click the run button for the cell and launch the website.
