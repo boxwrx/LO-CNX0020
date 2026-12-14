@@ -3,7 +3,7 @@
 [//]: #
 
 ![Logical Operations](../images/logical-operations.png)
-#### CNX0020: CertNexus Certified Data Science Practioner
+#### CNX0020: CertNexus Certified Data Science Practitioner
 
 # Modified Activity Instructions
 

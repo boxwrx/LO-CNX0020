@@ -8,7 +8,7 @@
     <img alt="Box Works" src="./.assets/images/box-small.png" />
 </div>
 
-# CNX0020: CertNexus Certified Data Science Practioner
+# CNX0020: CertNexus Certified Data Science Practitioner
 
 This Python-based course environment is derived from the Box Works Python sandbox and configured to support the 
 Logical Operations *Certified Data Science Practitioner* course.
