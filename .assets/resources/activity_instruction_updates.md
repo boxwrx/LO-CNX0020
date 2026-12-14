@@ -14,7 +14,7 @@ This README file will be displayed again in the virtual sandbox:
 
 1. The activities refer to "/home/student/CDSP" throughout, but that folder has been moved to the
     "CDSP" folder at the root of this project.
-    Ignore "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
+    Ignore all references to "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
     
 1. Any lesson activities not addressed here should be completed as provided.
 
@@ -47,8 +47,9 @@ This README file will be displayed again in the virtual sandbox:
 ### Lesson 4
 ### Activity 4-3
 
-1. This activity has been changed from simply reviewing the output to actually running the code.
-    Starting with the first cell importing the packages, run each cell as you move to it.
+1. This activity reviews the code and output from a previous run.
+    Feel free to use the *Clear All Outputs* buttn at the top of the window to reset the Notebook,
+    and then run the cells yourself as you step through them.
 
 ### Lesson 8
 #### Activity 8-2
@@ -58,8 +59,10 @@ This README file will be displayed again in the virtual sandbox:
 1. 1-c: Skip.
 1. 1-d: Find the "Run All" button at the top of the notebook window in VS Code and click it.
 1. 1-e: When the last cell executes the website is launched.
-    VS Code will prompt you that the port has been opened and to visit the website:<br>
-    You can also open the website following the instructions to click the link in the noteboo, or
-    another way to find the URL is to look at port 5000 in the *Ports* window.
+    Follow the instructions to scroll down to the last cell and click on the link to open the website.
+    VS Code will also popup a "toast" dialog to prompt you that the application on port 5000 and give you a button to click.
+    Additionally, the URL is to located with port 5000 in the *Ports* panel next to the terminal.
 1. Step 8: Ignore these instructions.
-    The run cell option in the last cell has changed to a square stop button, click on it to stop the website.
+    The run cell option in the last cell has changed to a square stop button, and the *Run All* at the top of the window
+    is now "*Interrupt*".
+    Click on either one to stop the website.
