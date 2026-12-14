@@ -1,0 +1,65 @@
+
+## Modified Activity Instructions
+
+Refer back to these modifications to the activity instructions after launching the sandbox below.
+This README file will be displayed again in the virtual sandbox:
+
+### General Instructions
+
+1. The lesson folder names in the sandbox have been modified from the original course data folder names
+    with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
+    This was done to organize the lesson folders in the order they will appear in the activities.
+    In the activity instructions "/home/student/CDSP/ETL" becomes "/home/student/02-1 ETL" in this workspace.
+    Compensate for this while performing the activites.
+
+1. The activities refer to "/home/student/CDSP" throughout, but that folder has been moved to the
+    "CDSP" folder at the root of this project.
+    Ignore "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
+    
+1. Any lesson activities not addressed here should be completed as provided.
+
+### Lesson 2
+#### Activity 2-1
+
+1. Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
+    You are already using the virtual computer here in VS Code.
+    The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
+1. 2-c: The instructions to "select" mean expand the CSDP folder and the ETL folder under it.
+1. 2-d: double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
+    will open them, but they will automatically close if you open another file.
+    Double-click tells VS Code to keep the file open until you close it.
+1. 2-e: Ignore these instructions. Click on the three ellipses at the top of the Jupyter Notebook page in VS Code to expand the context menu.
+    Click the *Line Numbers* option.
+1. In step 3-b, running the cell will require you to select a Python kernel.
+    In the popup choose <i>Python environments</i>:<br>
+    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel.png)<br>
+    then select the environment that begins with </i>.venv</i>:<br>
+    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel-kernel.png)
+1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
+1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
+    Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
+
+#### Activity 2-7
+1. 7-b: `/home/student` does not exist in the sandbox.
+    The starter file has been modified to use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
+    No changes are required.
+
+### Lesson 4
+### Activity 4-3
+
+1. This activity has been changed from simply reviewing the output to actually running the code.
+    Starting with the first cell importing the packages, run each cell as you move to it.
+
+### Lesson 8
+#### Activity 8-2
+
+1. 1-a: Skip.
+1. 1-b: Locate and open the file in the explorer window.
+1. 1-c: Skip.
+1. 1-d: Find the "Run All" button at the top of the notebook window in VS Code and click it.
+1. 1-e: When the last cell executes the website is launched.
+    VS Code will prompt you that the port has been opened and to visit the website:<br>
+    You can also open the website following the instructions to click the link in the noteboo, or
+    another way to find the URL is to look at port 5000 in the *Ports* window.
+1. Step 8: Ignore these instructions.
+    The run cell option in the last cell has changed to a square stop button, click on it to stop the website.
