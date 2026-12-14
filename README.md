@@ -4,8 +4,8 @@
 
 ![Logical Operations](./.assets/images/logical-operations.png)
 <div align="right">
+    This lab environment has been built for Logical Operations by <a href="https://github.com/boxwrx">Box Works</a>
     <img alt="Box Works" src="./.assets/images/box-small.png" />
-    This lab environment has been built by <a href="https://github.com/boxwrx">Box Works</a> for Logical Operations.
 </div>
 
 # CNX0020: CertNexus Certified Data Science Practioner
