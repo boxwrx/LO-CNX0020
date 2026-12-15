@@ -1,7 +1,7 @@
 # -------[ "Activity 7-1" ]
 # -------[ "Load and preview the data" ]---------------------------------------------------------------
 
-users_data = pd.read_pickle('../data/users_data_final.pickle')
+users_data = pd.read_pickle('data/users_data_final.pickle')
 
 users_data.head(n = 5)
 
@@ -87,7 +87,7 @@ cluster_bar(y_kmeans)
 
 # -------[ "Load the PCA-reduced demographics data" ]--------------------------------------------------
 
-pca_df = pd.read_pickle('../data/users_data_demo_pca.pickle')
+pca_df = pd.read_pickle('data/users_data_demo_pca.pickle')
 
 pca_df = pd.concat([pca_df, pd.DataFrame(y_kmeans)], axis = 1). \
 rename(columns = {0: 'cluster'})

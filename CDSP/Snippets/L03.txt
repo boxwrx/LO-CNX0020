@@ -1,7 +1,7 @@
 # -------[ "Activity 3-1" ]
 # -------[ "Load and preview the data" ]---------------------------------------------------------------
 
-users_data = pd.read_pickle('../data/users_data_cleaned.pickle')
+users_data = pd.read_pickle('data/users_data_cleaned.pickle')
 
 users_data.head(n = 5)
 

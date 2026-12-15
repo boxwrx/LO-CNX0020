@@ -1,7 +1,7 @@
 # -------[ "Activity 2-1" ]
 # -------[ "Load a CSV file as a DataFrames" ]---------------------------------------------------------
 
-complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+complaints_data = pd.read_csv('data/consumer_loan_complaints.csv')
 
 
 # -------[ "Preview the tirst three rows of the data" ]------------------------------------------------
@@ -12,7 +12,7 @@ complaints_data.head(n = 3)
 # -------[ "Activity 2-2" ]
 # -------[ "Create a connection to the SQLite database" ]----------------------------------------------
 
-conn = sqlite3.connect('../data/user_data.db')
+conn = sqlite3.connect('data/user_data.db')
 conn
 
 
@@ -44,6 +44,19 @@ query = 'SELECT * FROM device'
 device = pd.read_sql(query, conn)
 
 device.head()
+
+
+device.shape
+
+
+# -------[ "Read the transactions data" ]--------------------------------------------------------------------
+
+query = 'SELECT * FROM transactions'
+
+transactions = pd.read_sql(query, conn)
+
+transactions.head()
+
 
 transactions.shape
 
@@ -205,7 +218,7 @@ users_cleaned_final.shape
 # -------[ "Activity 2-7" ]
 # -------[ "Read and Preview the text data" ]--------------------------------------------------------
 
-complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+complaints_data = pd.read_csv('data/consumer_loan_complaints.csv')
 
 complaints_data.head()
 
