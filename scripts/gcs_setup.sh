@@ -27,6 +27,6 @@ if ! /google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss --i
 fi
 
 echo "Creating Python virtual environment..." | tee -a ${pwd}/scripts/setup.log
-(python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "${pwd}/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')") 2>&1 | tee -a ${pwd}/scripts/setup.log
+(sudo ln -sfn /home/vscode /home/student && python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "${pwd}/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')") 2>&1 | tee -a ${pwd}/scripts/setup.log
 
 echo "Setup completed successfully." | tee -a ${pwd}/scripts/setup.log
