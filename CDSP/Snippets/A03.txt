@@ -1,0 +1,810 @@
+#
+# NOTE: Changes from the student guide
+#
+# These snippets follow the verified solution notebooks, which differ from the book here:
+#
+#   Activity 3-5, Step 2: sns.lineplot() adds errorbar = None, which the book does not show.
+#   Activity 3-11, Step 3: pd.get_dummies() adds dtype = int, which the book does not show.
+#
+
+
+#
+# -------[ "Activity 3-1" ]
+#
+
+# -------[ Step 3: "Load and preview the data" ]-------------------------------------------------------
+
+users_data = pd.read_pickle('data/users_data_cleaned.pickle')
+
+users_data.head(n = 5)
+
+
+# -------[ Step 4: "Check the shape of the data" ]-----------------------------------------------------
+
+users_data.shape
+
+
+# -------[ Step 5: "Check the number of unique users" ]------------------------------------------------
+
+len(np.unique(users_data.user_id))
+
+
+# -------[ Step 6: "Check the data types" ]------------------------------------------------------------
+
+users_data.info()
+
+# -------[ Step 6e ]
+
+users_data.columns.to_series().groupby(users_data.dtypes).groups
+
+
+# -------[ Step 7: "Check for correlations" ]----------------------------------------------------------
+
+users_data.corr(numeric_only = True).abs()
+
+
+#
+# -------[ "Activity 3-2" ]
+#
+
+# -------[ Step 1: "Generate summary statistics for all of the data" ]---------------------------------
+
+users_data.describe(include = 'all')
+
+
+# -------[ Step 2: "Generate summary statistics for numerical data only" ]-----------------------------
+
+users_data.describe(include = np.number)
+
+
+# -------[ Step 3: "Generate modal values for all data" ]----------------------------------------------
+
+# Drop user ID since it's unique.
+
+users_data.drop(['user_id'], axis = 1).mode()
+
+
+# -------[ Step 4: "Generate skewness and kurtosis measurements" ]-------------------------------------
+
+users_data.skew(numeric_only = True)
+
+# -------[ Step 4e ]
+
+users_data.kurt(numeric_only = True)
+
+
+#
+# -------[ "Activity 3-3" ]
+#
+
+# -------[ Step 1: "Plot histograms for all numerical columns" ]---------------------------------------
+
+users_data_for_hist = \
+users_data.select_dtypes(exclude = ['bool', 'datetime64[ns]'])
+
+# -------[ Step 1d ]
+
+users_data_for_hist.hist(figsize = (20, 10), alpha = 0.5,
+                         edgecolor = 'black', grid = False);
+
+
+#
+# -------[ "Activity 3-4" ]
+#
+
+# -------[ Step 1: "Generate a box plot for age" ]-----------------------------------------------------
+
+users_data['age'].describe()
+
+# -------[ Step 1e ]
+
+plt.figure(figsize = (6, 2))
+sns.boxplot(x = users_data['age'], linewidth = 0.9);
+
+
+# -------[ Step 2: "Generate a violin plot for age" ]--------------------------------------------------
+
+sns.violinplot(x = users_data['age'], linewidth = 0.9);
+
+
+# -------[ Step 3: "Generate a box plot for number_transactions" ]-------------------------------------
+
+users_data['number_transactions'].describe()
+
+# -------[ Step 3e ]
+
+plt.figure(figsize = (6, 2))
+sns.boxplot(x = users_data['number_transactions'],
+            linewidth = 0.9);
+
+
+# -------[ Step 4: "Generate a violin plot for number_transactions" ]----------------------------------
+
+sns.violinplot(x = users_data['number_transactions'],
+               linewidth=0.9);
+
+
+#
+# -------[ "Activity 3-5" ]
+#
+
+# -------[ Step 1: "Generate scatter plots comparing total_amount_usd to number_transactions" ]--------
+
+sns.scatterplot(data = users_data, x = 'total_amount_usd',
+                y = 'number_transactions');
+
+# -------[ Step 1e ]
+
+sns.scatterplot(data = users_data, x = 'total_amount_usd',
+                y = 'number_transactions', hue = 'education');
+
+
+# -------[ Step 2: "Generate a line plot for total_amount_usd" ]---------------------------------------
+
+years = users_data['date_joined'].dt.year
+
+sns.lineplot(data = users_data, x = years,
+             y = 'total_amount_usd',
+             estimator = np.mean,
+             errorbar = None);
+
+
+#
+# -------[ "Activity 3-6" ]
+#
+
+# -------[ Step 1: "Generate bar charts for job" ]-----------------------------------------------------
+
+users_job_dist = \
+users_data['job'].value_counts(dropna = False)
+
+users_job_dist
+
+# -------[ Step 1e ]
+
+# Vertical bar chart.
+
+users_job_dist.plot(kind = 'bar')
+plt.title('Distribution of Jobs');
+
+# -------[ Step 1h ]
+
+# Horizontal bar chart
+
+users_job_dist.plot(kind = 'barh')
+plt.title('Distribution of Jobs');
+
+# -------[ Step 1k ]
+
+# Exclude missing values.
+
+users_data['job'].value_counts().plot(kind = 'bar');
+
+
+# -------[ Step 2: "Generate a bar chart for marital" ]------------------------------------------------
+
+users_marital_dist = \
+users_data['marital'].value_counts(dropna = False)
+
+users_marital_dist
+
+# -------[ Step 2e ]
+
+users_marital_dist.plot(kind = 'bar')
+plt.title('Distribution of Marital Status');
+
+
+# -------[ Step 3: "Generate a bar chart for education" ]----------------------------------------------
+
+users_education_dist = \
+users_data['education'].value_counts(dropna = False)
+
+users_education_dist
+
+# -------[ Step 3e ]
+
+users_education_dist.plot(kind = 'bar')
+plt.title('Distribution of Education');
+
+
+# -------[ Step 4: "Generate a bar chart for contact" ]------------------------------------------------
+
+users_contact_dist = \
+users_data['contact'].value_counts(dropna = False)
+
+users_contact_dist.plot(kind = 'bar')
+plt.title('Distribution of Contact');
+
+
+# -------[ Step 5: "Generate a bar chart for poutcome" ]-----------------------------------------------
+
+users_poutcome_dist = \
+users_data['poutcome'].value_counts(dropna = False)
+
+users_poutcome_dist.plot(kind = 'bar')
+plt.title('Distribution of poutcome');
+
+
+# -------[ Step 6: "Generate a bar chart for default" ]------------------------------------------------
+
+users_default_dist = \
+users_data['default'].value_counts(dropna = False)
+
+users_default_dist.plot(kind = 'bar')
+plt.title('Distribution of Loan Default');
+
+
+# -------[ Step 7: "Generate a bar chart for device" ]-------------------------------------------------
+
+users_device_dist = \
+users_data['device'].value_counts(dropna = False)
+
+# -------[ Step 7d ]
+
+users_device_dist.plot(kind = 'bar',
+                       alpha = 0.5, edgecolor = 'black')
+plt.title('Distribution of the Devices',
+          size = 12, weight = 'bold')
+plt.xticks(rotation = 45, size = 11)
+plt.xlabel('Device Name', size = 10, weight = 'bold')
+plt.ylabel('Frequency', size = 10, weight = 'bold')
+plt.show();
+
+
+#
+# -------[ "Activity 3-7" ]
+#
+
+# -------[ Step 1: "Generate a heatmap for the feature correlations" ]---------------------------------
+
+corr_matrix = users_data.corr(numeric_only = True)
+
+corr_matrix
+
+# -------[ Step 1e ]
+
+fig = plt.figure(figsize = (10, 7.5))
+
+sns.heatmap(corr_matrix);
+
+
+# -------[ Step 2: "Format the heatmap to make it easier to read" ]------------------------------------
+
+fig = plt.figure(figsize = (11, 8))
+
+sns.heatmap(corr_matrix, 
+            cmap = 'seismic', 
+            linewidth = 0.75,
+            linecolor = 'black',
+            cbar = True,
+            vmin = -1, 
+            vmax = 1,
+            annot = True,
+            annot_kws = {'size': 8, 'color': 'black'})
+
+plt.tick_params(labelsize = 10, rotation = 45)
+plt.title('Correlation Plot', size = 14);
+
+
+#
+# -------[ "Activity 3-9" ]
+#
+
+# -------[ Step 1: "Identify missing values" ]---------------------------------------------------------
+
+users_data.isnull().sum()
+
+
+# -------[ Step 2: "Identify the percentage of missing values for each feature" ]----------------------
+
+percent_missing = users_data.isnull().mean() 
+
+percent_missing
+
+
+# -------[ Step 3: "Generate a missing-value report" ]-------------------------------------------------
+
+# -------[ Step 3d ]
+
+missing_value_df = missing_value_pct_df(users_data)
+
+missing_value_df
+
+
+# -------[ Step 4: "Remove features with a high percentage of missing values" ]------------------------
+
+# Threshold above which to drop feature.
+
+threshold = 80
+
+cols_to_drop = \
+list(missing_value_df[missing_value_df['percent_missing'] \
+                      > threshold]['column_name'])
+
+print('Number of features to drop:',
+      missing_value_df[ \
+      missing_value_df['percent_missing'] > threshold].shape[0])
+
+print(f'Features with missing values greater than {threshold}%:',
+      cols_to_drop)
+
+# -------[ Step 4e ]
+
+users_data_cleaned = users_data.drop(cols_to_drop, axis = 1)
+
+# -------[ Step 4g ]
+
+# Confirm feature was dropped.
+
+missing_value_df = missing_value_pct_df(users_data_cleaned)
+
+missing_columns = \
+list(missing_value_df[missing_value_df['percent_missing'] \
+                      > 0]['column_name'])
+
+print('Number of features with missing values:',
+      len(missing_columns))
+
+
+# -------[ Step 5: "Identify numerical data with missing values" ]-------------------------------------
+
+dtypes = ['int64', 'float64']
+
+numerical_columns = \
+list(users_data_cleaned.select_dtypes(dtypes).columns)
+
+print('Numerical features with missing values:',
+      list(set(numerical_columns).intersection(missing_columns)))
+
+
+# -------[ Step 6: "Impute missing values for total_amount_usd" ]--------------------------------------
+
+# Find a sample user with missing value.
+
+sample_user = \
+users_data_cleaned[users_data_cleaned['total_amount_usd']. \
+                   isnull()].sample(1).user_id
+
+sample_user
+
+# -------[ Step 6e ]
+
+# Print mean of total_amount_usd.
+
+print('Mean total_amount_usd:',
+      round(users_data_cleaned['total_amount_usd'].mean(), 2))
+
+# Impute missing values for total_amount_usd with mean.
+
+users_data_cleaned['total_amount_usd']. \
+fillna(round(users_data_cleaned['total_amount_usd'].mean(), 2), 
+       inplace = True)
+
+# -------[ Step 6h ]
+
+users_data_cleaned[users_data_cleaned. \
+                   user_id.isin(sample_user)]['total_amount_usd']
+
+
+# -------[ Step 7: "Replace missing values for number_transactions with 0" ]---------------------------
+
+users_data_cleaned['number_transactions']. \
+fillna(0, inplace = True)
+
+# -------[ Step 7d ]
+
+users_data_cleaned[users_data_cleaned. \
+                   user_id.isin(sample_user)]['number_transactions']
+
+
+# -------[ Step 8: "Identify categorical data with missing values" ]-----------------------------------
+
+categorical_columns = \
+list(users_data_cleaned.select_dtypes(['object']).columns)
+
+print('Categorical features with missing values:',
+      list(set(categorical_columns).intersection(missing_columns)))
+
+
+# -------[ Step 9: "Replace categorical missing values with 'Unknown'" ]-------------------------------
+
+users_data_cleaned.device.fillna('Unknown', inplace = True)
+users_data_cleaned.education.fillna('Unknown', inplace = True)
+users_data_cleaned.contact.fillna('Unknown', inplace = True)
+users_data_cleaned.job.fillna('Unknown', inplace = True)
+
+# -------[ Step 9d ]
+
+users_data_cleaned.device.value_counts()
+
+
+# -------[ Step 10: "Check if there are any other missing values" ]------------------------------------
+
+missing_value_df = missing_value_pct_df(users_data_cleaned)
+missing_columns = \
+list(missing_value_df[missing_value_df['percent_missing'] \
+                      > 0]['column_name'])
+
+print('Number of features with missing values:', len(missing_columns))
+print('Features with missing values:', missing_columns)
+
+
+# -------[ Step 11: "Remove all rows where date_joined is missing" ]-----------------------------------
+
+print('Number of users with corrupted data:',
+      users_data_cleaned[users_data_cleaned['date_joined']. \
+                         isnull()].shape[0])
+
+# -------[ Step 11e ]
+
+# Remove corrupted data.
+
+users_data_cleaned = \
+users_data_cleaned[~users_data_cleaned['date_joined'].isnull()]
+
+# -------[ Step 11g ]
+
+# Check to see if any corrupted rows remain.
+
+print('Number of users with corrupted data:',
+      users_data_cleaned[users_data_cleaned['date_joined']. \
+                         isnull()].shape[0])
+
+
+# -------[ Step 12: "Perform one last check for missing values" ]--------------------------------------
+
+missing_value_df = missing_value_pct_df(users_data_cleaned)
+missing_columns = \
+list(missing_value_df[missing_value_df['percent_missing'] \
+                      > 0]['column_name'])
+
+print('Number of features with missing values:',
+      len(missing_columns))
+
+
+#
+# -------[ "Activity 3-10" ]
+#
+
+# -------[ Step 1: "View the distribution of age" ]----------------------------------------------------
+
+users_data_cleaned['age'].hist()
+plt.title('Original Distribution of Age');
+
+
+# -------[ Step 2: "Apply a log transformation to age" ]-----------------------------------------------
+
+np.log(users_data_cleaned['age']).hist()
+plt.title('Log Transformation of Age');
+
+
+# -------[ Step 3: "Apply a Box–Cox transformation to age" ]-------------------------------------------
+
+pd.Series(stats.boxcox(users_data_cleaned['age'])[0]).hist()
+plt.title('Box–Cox Transformation of Age');
+
+
+#
+# -------[ "Activity 3-11" ]
+#
+
+# -------[ Step 1: "Identify categorical features" ]---------------------------------------------------
+
+categorical_columns = \
+list(users_data_cleaned.select_dtypes(['object']).columns)
+
+print('The number of categorical features:',
+      len(categorical_columns))
+print('The names of categorical features:',
+      categorical_columns)
+
+
+# -------[ Step 2: "One-hot encode job" ]--------------------------------------------------------------
+
+users_data_cleaned.job.value_counts()
+
+# -------[ Step 2e ]
+
+# Create object for one-hot encoding.
+
+encoder = ce.OneHotEncoder(cols = 'job',
+                           return_df = True,
+                           use_cat_names = True)
+
+# -------[ Step 2g ]
+
+# Fit and transform data.
+
+users_data_encoded = encoder.fit_transform(users_data_cleaned)
+
+# Preview the data.
+
+users_data_encoded.head()
+
+# -------[ Step 2j ]
+
+list(users_data_encoded)
+
+# -------[ Step 2m ]
+
+print('Shape of data before encoding:',
+      users_data_cleaned.shape)
+print('Shape of data after encoding:',
+      users_data_encoded.shape)
+
+
+# -------[ Step 3: "Dummy encode marital" ]------------------------------------------------------------
+
+marital_encoded = \
+pd.get_dummies(data = users_data_encoded['marital'],
+               drop_first = True,
+               dtype = int)
+
+marital_encoded
+
+# -------[ Step 3e ]
+
+# Concatenate the new encoded columns.
+
+users_data_encoded = \
+pd.concat([users_data_encoded, marital_encoded], axis = 1)
+
+# Drop the original variable.
+
+users_data_encoded.drop(['marital'], axis = 1, inplace = True)
+
+# Preview the data.
+
+users_data_encoded.head()
+
+# -------[ Step 3h ]
+
+print('Shape of data after encoding:',
+      users_data_encoded.shape)
+
+list(users_data_encoded)
+
+
+# -------[ Step 4: "One-hot encode the remaining categorical variables" ]------------------------------
+
+cols = ['education', 'contact', 'device']
+
+encoder = ce.OneHotEncoder(cols = cols,
+                           return_df = True,
+                           use_cat_names = True)
+
+# -------[ Step 4d ]
+
+# Fit and transform data.
+
+users_data_encoded = encoder.fit_transform(users_data_encoded)
+
+# Preview the data.
+
+users_data_encoded.head()
+
+# -------[ Step 4g ]
+
+print('Shape of data after encoding:',
+      users_data_encoded.shape)
+
+list(users_data_encoded)
+
+
+#
+# -------[ "Activity 3-12" ]
+#
+
+# -------[ Step 1: "Discretize age into bins" ]--------------------------------------------------------
+
+users_data_encoded.age.describe()
+
+# -------[ Step 1e ]
+
+# Define age bins and labels.
+
+bins = [18, 25, 35, 45, 55, 65, 75, 110]
+labels = ['18–24', '25–34', '35–44',
+          '45–54', '55–64', '65–74', '75+']
+
+# Perform binning using bin list.
+
+users_data_encoded['age_group'] = \
+pd.cut(users_data_encoded['age'], bins = bins,
+       labels = labels, right = False)
+
+# Map bins to integer values.
+users_data_encoded['age_group_encoded'] = \
+users_data_encoded['age_group'].cat.codes
+
+# -------[ Step 1g ]
+
+# Verify correct binning.
+
+age_vars = ['age_group_encoded', 'age_group', 'age']
+
+users_data_encoded[age_vars].sample(10)
+
+
+# -------[ Step 2: "Plot the new distribution of age" ]------------------------------------------------
+
+user_age_dist = users_data_encoded.age_group.value_counts()
+
+user_age_dist
+
+# -------[ Step 2e ]
+
+user_age_dist.plot(kind = 'bar', edgecolor = 'black')
+plt.title('Distribution of Age Category');
+
+# -------[ Step 2h ]
+
+# Check against encoded values.
+
+users_data_encoded.age_group_encoded. \
+value_counts().plot(kind = 'bar');
+
+
+# -------[ Step 3: "Drop the age and age_group variables" ]--------------------------------------------
+
+users_data_encoded.drop(['age', 'age_group'],
+                        axis = 1, inplace = True)
+
+list(users_data_encoded)
+
+
+#
+# -------[ "Activity 3-13" ]
+#
+
+# -------[ Step 1: "Create a month_joined variable from date_joined" ]---------------------------------
+
+users_data_encoded['month_joined'] = \
+users_data_encoded.date_joined.dt.month
+
+# -------[ Step 1d ]
+
+# View the distribution of data.
+
+users_data_encoded['month_joined'].hist()
+plt.title('Distribution of Months the Users Joined');
+
+# -------[ Step 1g ]
+
+users_data_encoded.drop(['date_joined'],
+                        axis = 1, inplace = True)
+
+list(users_data_encoded)
+
+
+# -------[ Step 2: "Remove features with low variance" ]-----------------------------------------------
+
+users_data_encoded.std(numeric_only = True)
+
+# -------[ Step 2e ]
+
+# Define standard deviation threshold.
+
+threshold = 0.1
+
+# Identify features below threshold.
+
+cols_to_drop = \
+list(users_data_encoded. \
+     std(numeric_only = True)[users_data_encoded. \
+                              std(numeric_only = True) \
+                              < threshold].index.values)
+
+print('Features with low standard deviation:',
+      cols_to_drop)
+
+# -------[ Step 2h ]
+
+# Drop features below threshold.
+
+users_data_interim = users_data_encoded.drop(cols_to_drop,
+                                             axis = 1)
+
+list(users_data_interim)
+
+
+# -------[ Step 3: "Drop highly correlated features" ]-------------------------------------------------
+
+# Define correlation threshold.
+
+threshold = 0.75
+
+corr_matrix = users_data_encoded.corr(numeric_only = True).abs()
+high_corr_var = np.where(corr_matrix >= threshold)
+high_corr_var = [(corr_matrix.index[x],
+                  corr_matrix.columns[y],
+                  round(corr_matrix.iloc[x, y], 2))
+                  for x, y in zip(*high_corr_var)
+                  if x != y and x < y]
+
+
+high_corr_var
+
+# -------[ Step 3e ]
+
+# Tidy up the output.
+
+record_collinear = pd.DataFrame(high_corr_var). \
+rename(columns = {0: 'drop_feature',
+                  1: 'corr_feature',
+                  2: 'corr_values'})
+
+record_collinear = record_collinear. \
+sort_values(by = 'corr_values', ascending = False)
+
+record_collinear = record_collinear.reset_index(drop = True)
+
+record_collinear 
+
+# -------[ Step 3h ]
+
+cols_to_drop = list(record_collinear['drop_feature'])
+print(cols_to_drop)
+
+# -------[ Step 3k ]
+
+users_data_final = users_data_interim.drop(cols_to_drop,
+                                           axis = 1)
+
+list(users_data_final)
+
+
+#
+# -------[ "Activity 3-14" ]
+#
+
+# -------[ Step 1: "Filter by demographics data" ]-----------------------------------------------------
+
+users_data_demographics = \
+users_data_final.filter(regex = 'education|job|age|single')
+
+users_data_demographics.head(n = 3)
+
+
+# -------[ Step 2: "Standardize the demographics data" ]-----------------------------------------------
+
+users_data_demographics.describe()
+
+# -------[ Step 2e ]
+
+scaler = StandardScaler()
+        
+scaler.fit(users_data_demographics)
+users_data_scaled = scaler.transform(users_data_demographics)
+
+print('New standard deviation: ', users_data_scaled.std())
+print('New mean:               ', round(users_data_scaled.mean()))
+
+
+# -------[ Step 3: "Perform PCA to reduce the dimensionality of the demographics dataset" ]------------
+
+pca = PCA(n_components = 2, random_state = 1)
+
+pca.fit(users_data_scaled)
+
+reduced = pca.transform(users_data_scaled)
+
+# -------[ Step 3d ]
+
+reduced_df = pd.DataFrame(reduced, columns = ['PCA1', 'PCA2'])
+
+reduced_df
+
+
+# -------[ Step 4: "Load the final dataset" ]----------------------------------------------------------
+
+users_data_final.info()
+
+# -------[ Step 4e ]
+
+users_data_final.to_pickle('users_data_final.pickle')
+
+
+# -------[ Step 5: "Load the demographics dataset with PCA applied" ]----------------------------------
+
+reduced_df.to_pickle('users_data_demo_pca.pickle')

@@ -1,14 +1,14 @@
 [//]: # (README.md)
-[//]: # (Copyright © 2026 nTier Training. All rights reserved.)
+[//]: # (Copyright © 2026 Boxwrx. All rights reserved.)
 [//]: #
 
 ![Logical Operations](./.assets/images/logical-operations.png)
 <div align="right">
+    This lab environment has been built for Logical Operations by <a href="https://github.com/boxwrx">Box Works</a>
     <img alt="Box Works" src="./.assets/images/box-small.png" />
-    This lab environment has been built by <a href="https://github.com/boxwrx">Box Works</a> for Logical Operations.
 </div>
 
-# CNX0020: CertNexus Certified Data Science Practioner
+# CNX0020: CertNexus Certified Data Science Practitioner
 
 This Python-based course environment is derived from the Box Works Python sandbox and configured to support the 
 Logical Operations *Certified Data Science Practitioner* course.
@@ -30,62 +30,7 @@ and no requirement to install software on your local computer, and uses Visual S
 
 ## Modified Activity Instructions
 
-Refer back to these modifications to the activity instructions after launching the sandbox below.
-This README file will be displayed again in the virtual sandbox:
-
-### General Instructions
-
-1. The lesson folder names in the sandbox have been modified from the original course data folder names
-    with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
-    This was done to organize the lesson folders in the order they will appear in the activities.
-    In the activity instructions "/home/student/CDSP/ETL" becomes "/home/student/02-1 ETL" in this workspace.
-    Compensate for this while performing the activites.
-
-1. The activities refer to "/home/student/CDSP" throughout, but that folder has been moved to the
-    "CDSP" folder at the root of this project.
-    Ignore "/home/student" and locate the "CDSP" folder in the VS Code *Explorer* panel.
-
-### Lesson 1
-
-1. Follow the instructions for Activity 1-1, 1-2, and 1-3 as they stand.
-
-### Lesson 2
-
-#### Activity 2-1
-1. Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
-    You are already using the virtual computer here in VS Code.
-    The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
-1. 2-c: The instructions to "select" mean expand the CSDP folder and the ETL folder under it.
-1. 2-d: double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
-    will open them, but they will automatically close if you open another file.
-    Double-click tells VS Code to keep the file open until you close it.
-1. 2-e: Ignore these instructions. Click on the three ellipses at the top of the Jupyter Notebook page in VS Code to expand the context menu.
-    Click the *Line Numbers* option.
-1. In step 3-b, running the cell will require you to select a Python kernel.
-    In the popup choose <i>Python environments</i>:<br>
-    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel.png)<br>
-    then select the environment that begins with </i>.venv</i>:<br>
-    ![Select Kernel Kernel](./.assets/images//vscode-select-kernel-kernel.png)
-1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
-1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
-    Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
-
-#### Activity 2-7
-1. 7-b: `/home/student` does not exist in the sandbox; use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
-
-### Lesson 4
-### Activity 4-3
-
-1. 
-
-### Lesson 8
-#### Activity 8-2
-1. Step 7: The instructions forget to tell you to click the run button for the cell and launch the website.
-    Launch it now.
-    VS Code will prompt you that the port has been opened and to visit the website:<br>
-    You can also get to the website via the link in the terminal window, or the URL for port 5000 in the *Ports* window.
-1. Step 8: Ignore these instructions.
-    The run cell option has changed to a square stop button, click on it to stop the website.
+Refer to these [modifications to the activity instructions](./CDSP/00%20Instructions/Activity%20Instruction%20Updates.md) after launching the sandbox below.
 
 ## Sandbox Instantiation
 
@@ -115,6 +60,7 @@ Pick the one which best serves your needs:
             <img alt="VS Code Invalid Python" src="./.assets/images/vscode-invalid-python.png" /><br>
             Ignore it, this is fixed next.</br>
         <li>The post-installation commands will start in an embedded terminal at the bottom of the VS Code window.
+                They will take five to ten minutes to complete.
                 Wait for the post-installation command to complete running before proceeding:<br><br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>

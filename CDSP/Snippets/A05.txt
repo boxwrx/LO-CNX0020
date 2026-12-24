@@ -1,0 +1,409 @@
+#
+# NOTE: Changes from the student guide
+#
+# These snippets follow the verified solution notebooks, which differ from the book here:
+#
+#   Activity 5-6, Step 4: the model is created with XGBClassifier() instead of the book's
+#   XGBClassifier(eval_metric = 'logloss').
+#
+
+
+#
+# -------[ "Activity 5-1" ]
+#
+
+# -------[ Step 3: "Load and preview the data" ]-------------------------------------------------------
+
+users_data = pd.read_pickle('data/users_data_final.pickle')
+
+users_data.head(n = 5)
+
+
+# -------[ Step 4: "Check the shape of the data" ]-----------------------------------------------------
+
+users_data.shape
+
+
+# -------[ Step 5: "Check the data types" ]------------------------------------------------------------
+
+users_data.info()
+
+
+# -------[ Step 6: "Explore the distribution of the target variable" ]---------------------------------
+
+users_data.term_deposit.value_counts(normalize = True)
+
+
+# -------[ Step 7: "Split the data into target and features" ]-----------------------------------------
+
+target_data = users_data.term_deposit
+features = users_data.drop(['user_id', 'term_deposit'], axis = 1)
+
+
+# -------[ Step 8: "Split the data into train and test sets" ]-----------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(features, 
+                                                    target_data,
+                                                    test_size = 0.3)
+
+# -------[ Step 8d ]
+
+print('Training-data features: ', X_train.shape)
+print('Training-data target:   ', y_train.shape)
+
+
+# -------[ Step 9: "Apply oversampling to the data" ]--------------------------------------------------
+
+print('Before oversampling: ', Counter(y_train))
+
+# -------[ Step 9e ]
+
+# Define oversampling strategy.
+
+SMOTE = SMOTE()
+
+# Fit and apply the transform.
+
+X_train_SMOTE, y_train_SMOTE = SMOTE.fit_resample(X_train, y_train)
+X_train_SMOTE = pd.DataFrame(X_train_SMOTE,
+                             columns = X_train.columns)
+
+print('After oversampling: ', Counter(y_train_SMOTE))
+
+
+# -------[ Step 10: "Check the distribution of the test data" ]----------------------------------------
+
+# Test data should not be oversampled.
+
+print('Test-data features: ', X_test.shape)
+print('Test-data target:   ', y_test.shape)
+
+# -------[ Step 10e ]
+
+Counter(y_test)
+
+
+# -------[ Step 11: "Normalize the data" ]-------------------------------------------------------------
+
+norm = MinMaxScaler().fit(X_train_SMOTE)
+
+# -------[ Step 11d ]
+
+X_train_norm = norm.transform(X_train_SMOTE)
+
+print('Minimum: ', np.min(X_train_norm))
+print('Maximum: ', np.max(X_train_norm))
+
+
+# -------[ Step 12: "Train a logistic regression model" ]----------------------------------------------
+
+logreg = LogisticRegression()
+logreg.fit(X_train_norm, y_train_SMOTE)
+
+
+# -------[ Step 13: "Make predictions using the logistic regression model" ]---------------------------
+
+logreg_y_pred = logreg.predict(X_test) 
+print(Counter(logreg_y_pred))
+
+# -------[ Step 13e ]
+
+results = pd.concat([y_test.iloc[:5], X_test.iloc[:5]], axis = 1)
+results.insert(1, 'term_deposit_pred', logreg_y_pred[:5])
+results
+
+
+# -------[ Step 14: "Obtain the logistic regression model's score" ]-----------------------------------
+
+accuracy_score(y_test, logreg_y_pred)
+
+
+#
+# -------[ "Activity 5-2" ]
+#
+
+# -------[ Step 1: "Train a k-nearest neighbor (k-NN) model" ]-----------------------------------------
+
+knn = KNeighborsClassifier()
+knn.fit(X_train_norm, y_train_SMOTE)
+
+
+# -------[ Step 2: "Make predictions using the k-NN model" ]-------------------------------------------
+
+knn_y_pred = knn.predict(X_test.values)
+print(Counter(knn_y_pred))
+
+# -------[ Step 2e ]
+
+results['term_deposit_pred'] = knn_y_pred[:5]
+results
+
+
+# -------[ Step 3: "Obtain the k-NN model's score" ]---------------------------------------------------
+
+accuracy_score(y_test, knn_y_pred)
+
+# -------[ Step 3e ]
+
+print('Number of mislabeled points out of a total %d points: %d'
+       % (X_test.shape[0], (y_test != knn_y_pred).sum()))
+
+
+#
+# -------[ "Activity 5-3" ]
+#
+
+# -------[ Step 1: "Train a support-vector machine (SVM) model" ]--------------------------------------
+
+svm = SVC()
+svm.fit(X_train_norm, y_train_SMOTE)
+
+
+# -------[ Step 2: "Make predictions using the SVM model" ]--------------------------------------------
+
+svm_y_pred = svm.predict(X_test)
+print(Counter(svm_y_pred))
+
+# -------[ Step 2e ]
+
+results['term_deposit_pred'] = svm_y_pred[:5]
+results
+
+
+# -------[ Step 3: "Obtain the SVM model's score" ]----------------------------------------------------
+
+accuracy_score(y_test, svm_y_pred)
+
+
+#
+# -------[ "Activity 5-4" ]
+#
+
+# -------[ Step 1: "Train a naïve Bayes model" ]-------------------------------------------------------
+
+gnb = GaussianNB()
+gnb.fit(X_train_SMOTE, y_train_SMOTE)
+
+
+# -------[ Step 2: "Make predictions using the naïve Bayes model" ]------------------------------------
+
+gnb_y_pred = gnb.predict(X_test)
+print(Counter(gnb_y_pred))
+
+# -------[ Step 2e ]
+
+results['term_deposit_pred'] = gnb_y_pred[:5]
+results
+
+
+# -------[ Step 3: "Obtain the naïve Bayes model's score" ]--------------------------------------------
+
+accuracy_score(y_test, gnb_y_pred)
+
+
+#
+# -------[ "Activity 5-5" ]
+#
+
+# -------[ Step 1: "Train a decision-tree model" ]-----------------------------------------------------
+
+clf_tree = DecisionTreeClassifier()
+clf_tree.fit(X_train_SMOTE, y_train_SMOTE)
+
+
+# -------[ Step 2: "Make predictions using the decision-tree model" ]----------------------------------
+
+clf_tree_y_pred = clf_tree.predict(X_test)
+print(Counter(clf_tree_y_pred))
+
+# -------[ Step 2e ]
+
+results['term_deposit_pred'] = clf_tree_y_pred[:5]
+results
+
+
+# -------[ Step 3: "Obtain the decision-tree model's score" ]------------------------------------------
+
+accuracy_score(y_test, clf_tree_y_pred)
+
+
+# -------[ Step 4: "Visualize the decision tree" ]-----------------------------------------------------
+
+text_representation = tree.export_text(clf_tree)
+print(text_representation)
+
+# -------[ Step 4e ]
+
+fig = plt.figure(figsize = (25, 20))
+_ = tree.plot_tree(clf_tree, 
+                   feature_names = list(X_train.columns),  
+                   class_names = ['No term deposit', 'Term deposit'],
+                   max_depth = 2,
+                   filled = True)
+
+
+# -------[ Step 5: "Train a random-forest model" ]-----------------------------------------------------
+
+rf = RandomForestClassifier()
+rf.fit(X_train_SMOTE, y_train_SMOTE)
+
+
+# -------[ Step 6: "Make predictions using the random-forest model" ]----------------------------------
+
+rf_y_pred = rf.predict(X_test)
+print(Counter(rf_y_pred))
+
+# -------[ Step 6e ]
+
+results['term_deposit_pred'] = rf_y_pred[:5]
+results
+
+
+# -------[ Step 7: "Obtain the random-forest model's score" ]------------------------------------------
+
+accuracy_score(y_test, rf_y_pred)
+
+
+# -------[ Step 8: "Train a gradient-boosting model" ]-------------------------------------------------
+
+xgb = XGBClassifier()
+xgb.fit(X_train_SMOTE, y_train_SMOTE)
+
+
+# -------[ Step 9: "Make predictions using the gradient-boosting model" ]------------------------------
+
+xgb_y_pred = xgb.predict(X_test)
+print(Counter(xgb_y_pred))
+
+# -------[ Step 9e ]
+
+results['term_deposit_pred'] = xgb_y_pred[:5]
+results
+
+
+# -------[ Step 10: "Obtain the gradient-boosting model's score" ]-------------------------------------
+
+accuracy_score(y_test, xgb_y_pred)
+
+
+#
+# -------[ "Activity 5-6" ]
+#
+
+# -------[ Step 1: "Define the parameter grid used to tune the logistic regression model" ]------------
+
+solvers = ['newton-cg', 'lbfgs', 'liblinear']
+penalty = ['l2']
+c_values = [10, 1.0, 0.1, 0.01]
+
+param_grid = dict(solver = solvers, penalty = penalty, C = c_values)
+
+print(param_grid)
+
+
+# -------[ Step 2: "Perform a randomized search for optimal hyperparameters" ]-------------------------
+
+model = LogisticRegression()
+random_search = RandomizedSearchCV(estimator = model,
+                                   param_distributions = param_grid)
+random_search.fit(X_train_norm, y_train_SMOTE)
+
+# -------[ Step 2d ]
+
+# Summarize the results of the randomized search.
+
+print('Best accuracy score:', round(random_search.best_score_, 4))
+print('Best parameters:    ', random_search.best_params_)
+
+
+# -------[ Step 3: "Perform a grid search for optimal hyperparameters" ]-------------------------------
+
+model = LogisticRegression()
+grid_search = GridSearchCV(estimator = model,
+                           param_grid = param_grid)
+logreg_fit = grid_search.fit(X_train_norm, y_train_SMOTE)
+
+# -------[ Step 3d ]
+
+# Summarize the results of the grid search.
+
+print('Best accuracy score:', round(grid_search.best_score_, 4))
+print('Best parameters:    ', grid_search.best_params_)
+
+
+# -------[ Step 4: "Tune the gradient-boosting model to reduce overfitting" ]--------------------------
+
+model = XGBClassifier()
+
+param_grid = {
+    'n_estimators': [10],
+    'max_depth': [15, 20, 25],
+    'reg_alpha': [1.1, 1.2, 1.3],
+    'reg_lambda': [1.1, 1.2, 1.3]
+}
+
+# -------[ Step 4d ]
+
+gs = GridSearchCV(estimator = model,
+                  param_grid = param_grid, 
+                  n_jobs = -1, 
+                  scoring = 'accuracy',
+                  verbose = 2)
+
+fitted_model = gs.fit(X_train_SMOTE, y_train_SMOTE)
+
+# -------[ Step 4g ]
+
+print('Best accuracy score:', round(gs.best_score_, 4))
+print('Best parameters:    ', gs.best_params_)
+
+
+#
+# -------[ "Activity 5-7" ]
+#
+
+# -------[ Step 2: "Generate a confusion matrix" ]-----------------------------------------------------
+
+confusion_matrix(y_test, xgb_y_pred) 
+
+# -------[ Step 2e ]
+
+ConfusionMatrixDisplay.from_estimator(xgb, 
+                                      X_test, 
+                                      y_test,
+                                      cmap = plt.cm.Blues,
+                                      normalize = 'true')
+
+plt.show();
+
+
+# -------[ Step 3: "Plot a ROC curve" ]----------------------------------------------------------------
+
+RocCurveDisplay.from_estimator(xgb, X_test, y_test)  
+plt.show()
+
+
+# -------[ Step 4: "Plot a precision–recall curve" ]---------------------------------------------------
+
+PrecisionRecallDisplay.from_estimator(xgb, X_test, y_test)
+
+plt.show();
+
+
+# -------[ Step 5: "Generate a feature-importance plot" ]----------------------------------------------
+
+# -------[ Step 5d ]
+
+feature_importance_plot(xgb, X_train_SMOTE, 15)
+
+
+# -------[ Step 6: "Plot learning curves" ]------------------------------------------------------------
+
+# -------[ Step 6d ]
+
+plot_learning_curves(xgb, X_train_SMOTE, y_train_SMOTE)
+
+
+# -------[ Step 7: "Save the best model" ]-------------------------------------------------------------
+
+pickle.dump(xgb, open('xgboost_classifier.pickle', 'wb'))

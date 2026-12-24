@@ -1,27 +1,44 @@
+#
+# NOTE: Changes from the student guide
+#
+# These snippets follow the verified solution notebooks, which differ from the book here:
+#
+#   Activity 2-7, Step 8: the spaCy model is loaded from os.path.expanduser('~/spacy_data/')
+#   instead of the hard-coded '/home/student/spacy_data/' path shown in the book.
+#
+
+
+#
 # -------[ "Activity 2-1" ]
-# -------[ "Load a CSV file as a DataFrames" ]---------------------------------------------------------
+#
 
-complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+# -------[ Step 4: "Load a CSV file as a DataFrame" ]--------------------------------------------------
+
+complaints_data = pd.read_csv('data/consumer_loan_complaints.csv')
 
 
-# -------[ "Preview the tirst three rows of the data" ]------------------------------------------------
+# -------[ Step 5: "Preview the first three rows of the data" ]----------------------------------------
 
 complaints_data.head(n = 3)
 
 
+#
 # -------[ "Activity 2-2" ]
-# -------[ "Create a connection to the SQLite database" ]----------------------------------------------
+#
 
-conn = sqlite3.connect('../data/user_data.db')
+# -------[ Step 1: "Create a connection to the SQLite database" ]--------------------------------------
+
+conn = sqlite3.connect('data/user_data.db')
 conn
 
 
-# -------[ "Read the users data" ]---------------------------------------------------------------------
+# -------[ Step 2: "Read the users data" ]-------------------------------------------------------------
 
 # Write a query that selects everything from the users table.
 
 query = 'SELECT * FROM users'
 
+# -------[ Step 2d ]
 
 # Read the query into a DataFrame.
 
@@ -31,13 +48,14 @@ users = pd.read_sql(query, conn)
 
 users.head()
 
+# -------[ Step 2g ]
 
 # Check the shape of the data.
 
 users.shape
 
 
-# -------[ "Read the device data" ]--------------------------------------------------------------------
+# -------[ Step 3: "Read the device data" ]------------------------------------------------------------
 
 query = 'SELECT * FROM device'
 
@@ -45,10 +63,25 @@ device = pd.read_sql(query, conn)
 
 device.head()
 
+# -------[ Step 3e ]
+
+device.shape
+
+
+# -------[ Step 4: "Read the transactions data" ]------------------------------------------------------
+
+query = 'SELECT * FROM transactions'
+
+transactions = pd.read_sql(query, conn)
+
+transactions.head()
+
+# -------[ Step 4e ]
+
 transactions.shape
 
 
-# -------[ "Aggregate the transactions data" ]---------------------------------------------------------
+# -------[ Step 5: "Aggregate the transactions data" ]-------------------------------------------------
 
 # Aggregate data on the number of transactions and the total amount.
 
@@ -62,12 +95,16 @@ transactions_agg = pd.read_sql(query, conn)
 
 transactions_agg.head()
 
+# -------[ Step 5e ]
 
 transactions_agg.shape
 
 
+#
 # -------[ "Activity 2-3" ]
-# -------[ "Merge the device table with the users data" ]----------------------------------------------
+#
+
+# -------[ Step 1: "Merge the device table with the users table" ]-------------------------------------
 
 # Do a left join, as all users in the users table are of interest.
 
@@ -79,20 +116,21 @@ query = '''SELECT left_table.*,
 
 users_w_device = pd.read_sql(query, conn)
 
+# -------[ Step 1d ]
 
 users_w_device.head(n = 3)
 
+# -------[ Step 1g ]
 
 users_w_device.shape
 
 
-# -------[ "Close the database connection" ]-----------------------------------------------------------
+# -------[ Step 2: "Close the database connection" ]---------------------------------------------------
 
 conn.close()
 
 
-
-# -------[ "Merge users_w_device with transactions_agg" ]----------------------------------------------
+# -------[ Step 3: "Merge users_w_device with transactions_agg" ]--------------------------------------
 
 # Do a right join so users won't be lost.
 
@@ -102,19 +140,23 @@ transactions_agg.merge(users_w_device,
 
 users_w_devices_and_transactions.head()
 
+# -------[ Step 3e ]
 
 # Make sure number of rows is equal to users_w_devices table.
 
 users_w_devices_and_transactions.shape
 
 
+#
 # -------[ "Activity 2-4" ]
-# -------[ "Identify here age is greater than 150" ]--------------------------------------------------
+#
+
+# -------[ Step 1: "Identify data where age is greater than 150" ]-------------------------------------
 
 users_w_devices_and_transactions[users_w_devices_and_transactions.age > 150]
 
 
-# -------[ "Drop incorrect data" ]--------------------------------------------------------------------
+# -------[ Step 2: "Drop incorrect data" ]-------------------------------------------------------------
 
 users_cleaned = \
 users_w_devices_and_transactions[users_w_devices_and_transactions.age < 150]
@@ -122,23 +164,27 @@ users_w_devices_and_transactions[users_w_devices_and_transactions.age < 150]
 users_cleaned.shape
 
 
-# -------[ "Identify potentially more erroneous data" ]-----------------------------------------------
+# -------[ Step 3: "Identify more potentially erroneous data" ]----------------------------------------
 
 # Compare age to device.
 
 pd.crosstab(users_cleaned['age'], users_cleaned['device'])
 
 
+#
 # -------[ "Activity 2-5" ]
-# -------[ "Identify data types that need correcting" ]-----------------------------------------------
+#
+
+# -------[ Step 1: "Identify data types that need correcting" ]----------------------------------------
 
 users_cleaned.info()
 
+# -------[ Step 1e ]
 
 users_cleaned.default.value_counts()
 
 
-# -------[ "Convert the relevant variables to a Boolean type" ]---------------------------------------
+# -------[ Step 2: "Convert the relevant variables to a Boolean type" ]--------------------------------
 
 users_cleaned_1 = users_cleaned.copy()  # Work with a new object.
 
@@ -147,6 +193,7 @@ users_cleaned_1.default.map(dict(yes = 1, no = 0)).astype(bool)
 
 users_cleaned_1.default.value_counts()
 
+# -------[ Step 2e ]
 
 # Do the same for the other Boolean variables.
 
@@ -158,11 +205,12 @@ for var in bool_vars:
 
     print(f'Converted {var} to Boolean.')
 
+# -------[ Step 2h ]
 
 users_cleaned_1.info()
 
 
-# -------[ "Convert date_joined to a datetime format" ]----------------------------------------------
+# -------[ Step 3: "Convert date_joined to a datetime format" ]----------------------------------------
 
 users_cleaned_2 = users_cleaned_1.copy()  # Work with a new object.
 
@@ -170,12 +218,16 @@ users_cleaned_2['date_joined'] = \
 pd.to_datetime(users_cleaned_2['date_joined'],
                format = '%Y-%m-%d')
 
+# -------[ Step 3d ]
 
 users_cleaned_2.info()
 
 
+#
 # -------[ "Activity 2-6" ]
-# -------[ "Identity all duplicated data" ]----------------------------------------------------------
+#
+
+# -------[ Step 1: "Identify all duplicated data" ]----------------------------------------------------
 
 duplicated_data = \
 users_cleaned_2[users_cleaned_2.duplicated(keep = False)]
@@ -186,11 +238,12 @@ duplicated_data.sort_values(by = list(duplicated_data.columns))
 print('Number of rows with duplicated data:',
       duplicated_data.shape[0])
 
+# -------[ Step 1e ]
 
 duplicated_data
 
 
-# -------[ "Remove the duplicated data" ]------------------------------------------------------------
+# -------[ Step 2: "Remove the duplicated data" ]------------------------------------------------------
 
 users_cleaned_final = \
 users_cleaned_2[~users_cleaned_2.duplicated()]
@@ -198,39 +251,46 @@ users_cleaned_2[~users_cleaned_2.duplicated()]
 users_cleaned_final[users_cleaned_final['user_id'] == \
 'cba59442-af3c-41d7-a39c-0f9bffba0660']
 
+# -------[ Step 2e ]
 
 users_cleaned_final.shape
 
 
+#
 # -------[ "Activity 2-7" ]
-# -------[ "Read and Preview the text data" ]--------------------------------------------------------
+#
 
-complaints_data = pd.read_csv('../data/consumer_loan_complaints.csv')
+# -------[ Step 3: "Read and preview the text data" ]--------------------------------------------------
+
+complaints_data = pd.read_csv('data/consumer_loan_complaints.csv')
 
 complaints_data.head()
 
 
-# -------[ "Check the shape of the data" ]-----------------------------------------------------------
+# -------[ Step 4: "Check the shape of the data" ]-----------------------------------------------------
 
 complaints_data.shape
 
 
-# -------[ "Retrieve information about the data" ]---------------------------------------------------
+# -------[ Step 5: "Retrieve information about the data" ]---------------------------------------------
 
 complaints_data.info()
 
+# -------[ Step 5e ]
 
 complaints_data.Issue.value_counts()
 
+# -------[ Step 5h ]
 
 complaints_data['Company response to consumer'].value_counts()
 
 
-# -------[ "Extract a subset of data to consider only consumer complaints" ]-------------------------
+# -------[ Step 6: "Extract a subset of data to consider only consumer complaints" ]-------------------
 
 print('Number of users with no complaints data:',
       complaints_data['Consumer complaint narrative'].isnull().sum())
 
+# -------[ Step 6e ]
 
 # Remove records with missing complaint narratives.
 
@@ -240,32 +300,39 @@ text_data = complaints_data[~complaints_data \
 
 text_data.head(n = 3)
 
+# -------[ Step 6h ]
 
 text_data.shape
 
 
-# -------[ "Preview an example of the consumer complaints" ]-----------------------------------------
+# -------[ Step 7: "Preview an example of the consumer complaints" ]-----------------------------------
 
 sample_text = text_data['Consumer complaint narrative'].iloc[0]
 sample_text
 
 
-# -------[ "Tokenize the sample text into sentences" ]-----------------------------------------------
+# -------[ Step 8: "Tokenize the sample text into sentences" ]-----------------------------------------
+
+nlp = spacy.load(os.path.expanduser('~/spacy_data/') +
+                 'en_core_web_sm/en_core_web_sm-3.7.1/')
 
 document = nlp(sample_text)
 
+# -------[ Step 8d ]
 
 for sentence in document.sents:
     print(sentence)
 
 
-# -------[ "Tokenize the sentences into words" ]-----------------------------------------------------
+# -------[ Step 9: "Tokenize the sentences into words" ]-----------------------------------------------
+
+# -------[ Step 9d ]
 
 for token in sentence:
     print(token.text)
 
 
-# -------[ "Identify the parts of speech for each token" ]-------------------------------------------
+# -------[ Step 10: "Identify the parts of speech for each token" ]------------------------------------
 
 pos = []
 
@@ -277,7 +344,7 @@ for token in sentence:
 pd.DataFrame(pos)
 
 
-# -------[ "Identify stop words" ]-------------------------------------------------------------------
+# -------[ Step 11: "Identify stop words" ]------------------------------------------------------------
 
 stop = []
 
@@ -289,7 +356,9 @@ for token in sentence:
 pd.DataFrame(stop)
 
 
-# -------[ "Stem the text" ]-------------------------------------------------------------------------
+# -------[ Step 12: "Stem the text" ]------------------------------------------------------------------
+
+# -------[ Step 12e ]
 
 stemmer = SnowballStemmer(language = 'english')
 
@@ -297,7 +366,7 @@ for token in word_tokenize(text):
     print(token, '-->', stemmer.stem(token))
 
 
-# -------[ "Lemmatize the text" ]--------------------------------------------------------------------
+# -------[ Step 13: "Lemmatize the text" ]-------------------------------------------------------------
 
 parsed_text = nlp(text)
 
@@ -305,17 +374,21 @@ for token in parsed_text:
     print(token, '-->', token.lemma_)
 
 
-# -------[ "Transform the text" ]--------------------------------------------------------------------
+# -------[ Step 14: "Transform the text" ]-------------------------------------------------------------
+
+# -------[ Step 14d ]
 
 # Apply transformation to sample.
 
 spacy_cleaner(sample_text)
 
+# -------[ Step 14g ]
 
 # Compare to sample before transformation.
 
 sample_text
 
+# -------[ Step 14j ]
 
 # Apply transformation to entire dataset.
 
@@ -325,8 +398,11 @@ text_data['Consumer complaint narrative'].apply(lambda x: spacy_cleaner(x))
 text_data.head(n = 3)
 
 
+#
 # -------[ "Activity 2-8" ]
-# -------[ "Load data into an SQL database" ]--------------------------------------------------------
+#
+
+# -------[ Step 1: "Load data into an SQL database" ]--------------------------------------------------
 
 conn = sqlite3.connect('users_data_cleaned.db')
 
@@ -336,42 +412,50 @@ users_cleaned_final.to_sql('users_cleaned_final',
                            index = False)
 
 
-# -------[ "Confirm that data was loaded into the database" ]----------------------------------------
+# -------[ Step 2: "Confirm that data was loaded into the database" ]----------------------------------
 
 query = 'SELECT * FROM users_cleaned_final'
 
 pd.read_sql(query, conn).head()
 
 
-# -------[ "Close the database connection" ]---------------------------------------------------------
+# -------[ Step 3: "Close the database connection" ]---------------------------------------------------
 
 conn.close()
 
 
+#
 # -------[ "Activity 2-9" ]
-# -------[ "Write the DataFrame as a Pickle file" ]--------------------------------------------------
+#
+
+# -------[ Step 1: "Write the DataFrame as a pickle file" ]--------------------------------------------
 
 users_cleaned_final.to_pickle('users_data_cleaned.pickle')
 
 
-# -------[ "Confirm that the data was written to the Pickle file" ]----------------------------------
+# -------[ Step 2: "Confirm that the data was written to the pickle file" ]----------------------------
 
 pd.read_pickle('users_data_cleaned.pickle').head()
 
+# -------[ Step 2e ]
 
 pd.read_pickle('users_data_cleaned.pickle').info()
 
 
+#
 # -------[ "Activity 2-10" ]
-# -------[ "Write the data to a CSV file" ]----------------------------------------------------------
+#
+
+# -------[ Step 1: "Write the data to a CSV file" ]----------------------------------------------------
 
 users_cleaned_final.to_csv('users_data_cleaned.csv',
                            index = False)
 
 
-# -------[ "Confirm that the data was written to a CSV file" ]---------------------------------------
+# -------[ Step 2: "Confirm that the data was written to a CSV file" ]---------------------------------
 
 pd.read_csv('users_data_cleaned.csv').head()
 
+# -------[ Step 2e ]
 
 pd.read_csv('users_data_cleaned.csv').info()
