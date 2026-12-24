@@ -74,6 +74,11 @@ how to keep it working, and what to cover when delivering it.
     1. 02-7 and 03-1 were run separately with the current versions and produce the output shown in the book;
         03-1 needed the `fillna()` changes in Activity 3-9.
     1. 04-3 also runs on a CPU-only machine, such as a Codespace.
+* Activity 7-4: the elbow plot uses `KMeans(n_init = 10)`, the default in the scikit-learn version the book used,
+    which reproduces the book's distortion scores and the elbow at k = 12. It runs in about a second.
+* Activity 8-2: the lift chart reproduces scikit-plot's `plot_lift_curve()` with NumPy, using the same inputs.
+    Like the original, it passes the predicted labels (`clf_pred`), not the actual labels (`y_test`),
+    so the class 1 curve is flat at the start; that is how the courseware drew it.
 
 ## Maintaining the Course
 
@@ -93,13 +98,6 @@ how to keep it working, and what to cover when delivering it.
     1. The Activity 2-7 note says /home/student does not exist in the sandbox; it is now a link to /home/vscode.
     1. Typos: "buttn" (Activity 4-3) and "activites" (General Instructions).
     1. The header comment on the first line says "(README.md)".
-* Activity 7-4, Step 1: the elbow-method code computes a silhouette score for every k from 2 to 20,
-    which took about two minutes on a 14-core computer and will be much slower in a two-core Codespace.
-    The book's KElbowVisualizer only computed the inertia; dropping the silhouette scores from this cell,
-    or passing `sample_size` to `silhouette_score()`, would make it fast.
-* Activity 8-2: the lift chart in the web app was replaced with `tpr / (fpr + 1e-10)` from `roc_curve()`
-    when scikit-plot was removed. That is not a lift curve, and it spikes toward 1e10 where the false-positive rate is 0,
-    so the chart will not resemble the lift chart the book describes in step 2-d.
 * Activity 4-3: the training arguments still have the comments "Reduced from 2 to 1" and
     "Reduced from 10 to 5 for testing" from testing.
 
@@ -144,6 +142,6 @@ in steps 10 and 12 (see Activity Instruction Updates.md).
 | 5-6 | 1-b | parameter grid leaves out `penalty` |
 | 5-6 | 4-b | `XGBClassifier()` without `eval_metric = 'logloss'` |
 | 7-2 | 2-b | `AgglomerativeClustering` uses `metric` instead of `affinity` |
-| 7-4 | 1-b | elbow plot drawn with KMeans and Matplotlib instead of Yellowbrick `KElbowVisualizer` |
+| 7-4 | 1-b | elbow plot drawn with KMeans (`n_init = 10`) and Matplotlib instead of Yellowbrick `KElbowVisualizer` |
 | 7-4 | 2-b, 3-b | silhouette plots drawn with `silhouette_samples()` instead of Yellowbrick `SilhouetteVisualizer` |
 | 7-4 | 2-e, 3-e | results printed from `kmeans_silhouette.n_clusters` and `silhouette_avg` |

@@ -154,7 +154,7 @@ The code is longer than the book's; copy it from *CDSP/Snippets/A07.txt*.
 ### Activity 7-4
 
 1. 1-b: Use the elbow-method code from *A07.txt* instead of `KElbowVisualizer`.
-    It also plots the silhouette score for each number of clusters.
+    It trains a k-means model for each number of clusters from 1 to 19 and marks the elbow, at k = 12 as in the book.
 1. 2-b and 3-b: Use the silhouette-plot code from *A07.txt* instead of `SilhouetteVisualizer`.
 1. 2-e and 3-e: Print the results with `kmeans_silhouette.n_clusters` and `silhouette_avg`:
     ```python
@@ -173,6 +173,8 @@ The code is longer than the book's; copy it from *CDSP/Snippets/A07.txt*.
     Follow the instructions to scroll down to the last cell and click on the link to open the website.
     VS Code will also popup a "toast" dialog to prompt you that the application on port 5000 and give you a button to click.
     Additionally, the URL is to located with port 5000 in the *Ports* panel next to the terminal.
+1. Step 6: scikit-plot does not work with the current libraries, so the web app draws the lift chart
+    with NumPy and Matplotlib instead of `skplt.metrics.plot_lift_curve()`; it draws the same chart.
 1. Step 8: Ignore these instructions.
     The run cell option in the last cell has changed to a square stop button, and the *Run All* at the top of the window
     is now "*Interrupt*".
