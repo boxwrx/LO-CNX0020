@@ -30,7 +30,7 @@ and no requirement to install software on your local computer, and uses Visual S
 
 ## Modified Activity Instructions
 
-Refer to these [modifications to the activity instructions](./.assets/resources/activity_instruction_updates.md) after launching the sandbox below.
+Refer to these [modifications to the activity instructions](./CDSP/00%20Instructions/Activity%20Instruction%20Updates.md) after launching the sandbox below.
 
 ## Sandbox Instantiation
 

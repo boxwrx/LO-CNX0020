@@ -2,7 +2,7 @@
 [//]: # (Copyright © 2026 Boxwrx. All rights reserved.)
 [//]: #
 
-![Logical Operations](../images/logical-operations.png)
+![Logical Operations](../../.assets/images/logical-operations.png)
 #### CNX0020: CertNexus Certified Data Science Practitioner
 
 # Modified Activity Instructions
@@ -38,17 +38,44 @@ This README file will be displayed again in the virtual sandbox:
     Click the *Line Numbers* option.
 1. In step 3-b, running the cell will require you to select a Python kernel.
     In the popup choose <i>Python environments</i>:<br>
-    ![Select Kernel Kernel](../images//vscode-select-kernel.png)<br>
+    ![Select Kernel Kernel](../../.assets/images/vscode-select-kernel.png)<br>
     then select the environment that begins with </i>.venv</i>:<br>
-    ![Select Kernel Kernel](../images//vscode-select-kernel-kernel.png)
+    ![Select Kernel Kernel](../../.assets/images/vscode-select-kernel-kernel.png)
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
 1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
     Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
 
 ### Activity 2-7
-1. 7-b: `/home/student` does not exist in the sandbox.
+1. 8-b: `/home/student` does not exist in the sandbox.
     The starter file has been modified to use `~/spacy_data/en_core_web_sm/en_core_web_sm-3.7.1/` instead.
     No changes are required.
+
+## Lesson 3
+### Activity 3-5
+
+1. 2-b: Add one more argument to the `sns.lineplot()` call, `errorbar = None`:
+    ```python
+    sns.lineplot(data = users_data, x = years,
+                 y = 'total_amount_usd',
+                 estimator = np.mean,
+                 errorbar = None);
+    ```
+    The current version of Seaborn draws a shaded confidence band around the line by default;
+    `errorbar = None` turns it off so the plot matches the output shown in the book.
+
+### Activity 3-11
+
+1. 3-b: Add one more argument to the `pd.get_dummies()` call, `dtype = int`:
+    ```python
+    marital_encoded = \
+    pd.get_dummies(data = users_data_encoded['marital'],
+                   drop_first = True,
+                   dtype = int)
+
+    marital_encoded
+    ```
+    The current version of pandas creates the dummy columns as `True`/`False` values by default;
+    `dtype = int` makes them `1`/`0` as shown in the book.
 
 ## Lesson 4
 ### Activity 4-3
@@ -56,6 +83,15 @@ This README file will be displayed again in the virtual sandbox:
 1. This activity reviews the code and output from a previous run.
     Feel free to use the *Clear All Outputs* buttn at the top of the window to reset the Notebook,
     and then run the cells yourself as you step through them.
+
+## Lesson 5
+### Activity 5-6
+
+1. 4-b: Create the model without the `eval_metric` argument:
+    ```python
+    model = XGBClassifier()
+    ```
+    Type the `param_grid` dictionary as shown in the book.
 
 ## Lesson 8
 ### Activity 8-2
