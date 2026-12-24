@@ -1,4 +1,18 @@
 #
+# NOTE: Changes from the student guide
+#
+# These snippets follow the verified solution notebooks, which differ from the book here:
+#
+#   Activity 7-2, Step 2: AgglomerativeClustering uses metric = 'euclidean' instead of affinity.
+#   Activity 7-4, Step 1: the elbow plot is drawn with KMeans and Matplotlib instead of the
+#   Yellowbrick KElbowVisualizer.
+#   Activity 7-4, Steps 2 and 3: the silhouette plots are drawn with silhouette_samples() instead of the
+#   Yellowbrick SilhouetteVisualizer, and Steps 2e and 3e print kmeans_silhouette.n_clusters and
+#   silhouette_avg.
+#
+
+
+#
 # -------[ "Activity 7-1" ]
 #
 
@@ -99,7 +113,7 @@ users_data_reduced_scaled = scaler.transform(users_data_reduced)
 # -------[ Step 2: "Train a hierarchical clustering model" ]-------------------------------------------
 
 agglom = AgglomerativeClustering(n_clusters = n_clusters,
-                                 affinity = 'euclidean',
+                                 metric = 'euclidean',
                                  linkage = 'single')
 
 agglom.fit(users_data_reduced_scaled)
@@ -165,33 +179,130 @@ plt.title('k-Means Clustering with 2 Dimensions');
 
 # -------[ Step 1: "Use the elbow method to determine the optimal number of clusters" ]----------------
 
-elbow = KElbowVisualizer(kmeans, k = (1, 20))
-elbow.fit(users_data_scaled)
-elbow.poof();
+# Manual elbow method (alternative to KElbowVisualizer)
+inertias = []
+silhouette_scores = []
+k_values = range(2, 21)  # Start from 2 (silhouette_score requires at least 2 clusters)
+
+from sklearn.metrics import silhouette_score
+
+for k in k_values:
+    kmeans_temp = KMeans(n_clusters=k, random_state=10, n_init=10)
+    kmeans_temp.fit(users_data_scaled)
+    inertias.append(kmeans_temp.inertia_)
+    silhouette_scores.append(silhouette_score(users_data_scaled, kmeans_temp.labels_))
+
+# Plot the elbow
+plt.figure(figsize=(12, 4))
+
+plt.subplot(1, 2, 1)
+plt.plot(k_values, inertias, 'bo-')
+plt.xlabel('Number of Clusters (k)')
+plt.ylabel('Inertia')
+plt.title('Elbow Method for Optimal k')
+plt.grid()
+
+plt.subplot(1, 2, 2)
+plt.plot(k_values, silhouette_scores, 'ro-')
+plt.xlabel('Number of Clusters (k)')
+plt.ylabel('Silhouette Score')
+plt.title('Silhouette Score for Different k')
+plt.grid()
+
+plt.tight_layout()
+plt.show()
+
+# Find the optimal k (highest silhouette score)
+optimal_k = k_values[silhouette_scores.index(max(silhouette_scores))]
+print(f"Optimal k based on silhouette score: {optimal_k}")
 
 
 # -------[ Step 2: "Use silhouette analysis to determine the optimal number of clusters" ]-------------
 
-silhouette = SilhouetteVisualizer(KMeans(12, random_state = 10))
-silhouette.fit(users_data_scaled)
-silhouette.poof();
+# Manual silhouette plot (alternative to SilhouetteVisualizer)
+from sklearn.metrics import silhouette_samples, silhouette_score
+import numpy as np
+
+kmeans_silhouette = KMeans(12, random_state=10)
+kmeans_silhouette.fit(users_data_scaled)
+
+silhouette_vals = silhouette_samples(users_data_scaled, kmeans_silhouette.labels_)
+silhouette_avg = silhouette_score(users_data_scaled, kmeans_silhouette.labels_)
+
+plt.figure(figsize=(10, 6))
+y_lower = 10
+
+for i in range(12):
+    cluster_silhouette_vals = silhouette_vals[kmeans_silhouette.labels_ == i]
+    cluster_silhouette_vals.sort()
+    
+    size_cluster_i = cluster_silhouette_vals.shape[0]
+    y_upper = y_lower + size_cluster_i
+    
+    color = plt.cm.nipy_spectral(float(i) / 12)
+    plt.fill_betweenx(np.arange(y_lower, y_upper),
+                      0, cluster_silhouette_vals,
+                      facecolor=color, edgecolor=color, alpha=0.7)
+    
+    plt.text(-0.05, y_lower + 0.5 * size_cluster_i, str(i))
+    y_lower = y_upper + 10
+
+title_str = 'Silhouette Plot for k=' + str(12) + ' (avg score: ' + f'{silhouette_avg:.3f}' + ')'
+plt.title(title_str)
+plt.xlabel('Silhouette Coefficient')
+plt.ylabel('Cluster Label')
+plt.axvline(x=silhouette_avg, color='red', linestyle='--', label='Average')
+plt.legend()
+plt.show()
 
 # -------[ Step 2e ]
 
-print('Number of clusters: ', silhouette.n_clusters_)
-print('Silhouette score:   ', silhouette.silhouette_score_)
+print('Number of clusters: ', kmeans_silhouette.n_clusters)
+print('Silhouette score:   ', silhouette_avg)
 
 
 # -------[ Step 3: "Try a different number of clusters and compare the silhouette scores" ]------------
 
-silhouette = SilhouetteVisualizer(KMeans(20, random_state = 10))
-silhouette.fit(users_data_scaled)
-silhouette.poof();
+# Manual silhouette plot (alternative to SilhouetteVisualizer)
+from sklearn.metrics import silhouette_samples, silhouette_score
+import numpy as np
+
+kmeans_silhouette = KMeans(20, random_state=10)
+kmeans_silhouette.fit(users_data_scaled)
+
+silhouette_vals = silhouette_samples(users_data_scaled, kmeans_silhouette.labels_)
+silhouette_avg = silhouette_score(users_data_scaled, kmeans_silhouette.labels_)
+
+plt.figure(figsize=(10, 6))
+y_lower = 10
+
+for i in range(20):
+    cluster_silhouette_vals = silhouette_vals[kmeans_silhouette.labels_ == i]
+    cluster_silhouette_vals.sort()
+    
+    size_cluster_i = cluster_silhouette_vals.shape[0]
+    y_upper = y_lower + size_cluster_i
+    
+    color = plt.cm.nipy_spectral(float(i) / 20)
+    plt.fill_betweenx(np.arange(y_lower, y_upper),
+                      0, cluster_silhouette_vals,
+                      facecolor=color, edgecolor=color, alpha=0.7)
+    
+    plt.text(-0.05, y_lower + 0.5 * size_cluster_i, str(i))
+    y_lower = y_upper + 10
+
+title_str = 'Silhouette Plot for k=' + str(20) + ' (avg score: ' + f'{silhouette_avg:.3f}' + ')'
+plt.title(title_str)
+plt.xlabel('Silhouette Coefficient')
+plt.ylabel('Cluster Label')
+plt.axvline(x=silhouette_avg, color='red', linestyle='--', label='Average')
+plt.legend()
+plt.show()
 
 # -------[ Step 3e ]
 
-print('Number of clusters: ', silhouette.n_clusters_)
-print('Silhouette score:   ', silhouette.silhouette_score_)
+print('Number of clusters: ', kmeans_silhouette.n_clusters)
+print('Silhouette score:   ', silhouette_avg)
 
 
 # -------[ Step 4: "Retrain the k-means model on the optimal number of clusters" ]---------------------

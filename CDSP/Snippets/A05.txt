@@ -3,6 +3,7 @@
 #
 # These snippets follow the verified solution notebooks, which differ from the book here:
 #
+#   Activity 5-6, Step 1: the parameter grid leaves out penalty; each solver uses its default ('l2').
 #   Activity 5-6, Step 4: the model is created with XGBClassifier() instead of the book's
 #   XGBClassifier(eval_metric = 'logloss').
 #
@@ -293,10 +294,12 @@ accuracy_score(y_test, xgb_y_pred)
 # -------[ Step 1: "Define the parameter grid used to tune the logistic regression model" ]------------
 
 solvers = ['newton-cg', 'lbfgs', 'liblinear']
-penalty = ['l2']
 c_values = [10, 1.0, 0.1, 0.01]
 
-param_grid = dict(solver = solvers, penalty = penalty, C = c_values)
+# Note: penalty is handled implicitly by each solver:
+# - newton-cg and lbfgs only support 'l2'
+# - liblinear supports 'l1' and 'l2'
+param_grid = dict(solver=solvers, C=c_values)
 
 print(param_grid)
 

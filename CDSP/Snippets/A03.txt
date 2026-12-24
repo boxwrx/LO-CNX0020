@@ -4,6 +4,8 @@
 # These snippets follow the verified solution notebooks, which differ from the book here:
 #
 #   Activity 3-5, Step 2: sns.lineplot() adds errorbar = None, which the book does not show.
+#   Activity 3-9, Steps 6e, 7b, and 9b: the result of fillna() is assigned back to the column instead
+#   of using inplace = True, which no longer changes the DataFrame in pandas 3.
 #   Activity 3-11, Step 3: pd.get_dummies() adds dtype = int, which the book does not show.
 #
 
@@ -376,9 +378,9 @@ print('Mean total_amount_usd:',
 
 # Impute missing values for total_amount_usd with mean.
 
+users_data_cleaned['total_amount_usd'] = \
 users_data_cleaned['total_amount_usd']. \
-fillna(round(users_data_cleaned['total_amount_usd'].mean(), 2), 
-       inplace = True)
+fillna(round(users_data_cleaned['total_amount_usd'].mean(), 2))
 
 # -------[ Step 6h ]
 
@@ -388,8 +390,8 @@ users_data_cleaned[users_data_cleaned. \
 
 # -------[ Step 7: "Replace missing values for number_transactions with 0" ]---------------------------
 
-users_data_cleaned['number_transactions']. \
-fillna(0, inplace = True)
+users_data_cleaned['number_transactions'] = \
+users_data_cleaned['number_transactions'].fillna(0)
 
 # -------[ Step 7d ]
 
@@ -408,10 +410,14 @@ print('Categorical features with missing values:',
 
 # -------[ Step 9: "Replace categorical missing values with 'Unknown'" ]-------------------------------
 
-users_data_cleaned.device.fillna('Unknown', inplace = True)
-users_data_cleaned.education.fillna('Unknown', inplace = True)
-users_data_cleaned.contact.fillna('Unknown', inplace = True)
-users_data_cleaned.job.fillna('Unknown', inplace = True)
+users_data_cleaned['device'] = \
+users_data_cleaned['device'].fillna('Unknown')
+users_data_cleaned['education'] = \
+users_data_cleaned['education'].fillna('Unknown')
+users_data_cleaned['contact'] = \
+users_data_cleaned['contact'].fillna('Unknown')
+users_data_cleaned['job'] = \
+users_data_cleaned['job'].fillna('Unknown')
 
 # -------[ Step 9d ]
 
