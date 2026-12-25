@@ -117,10 +117,6 @@ how to keep it working, and what to cover when delivering it.
 
 ## Open Items
 
-* Activity Instruction Updates.md:
-    1. The Activity 2-7 note says /home/student does not exist in the sandbox; it is now a link to the home directory.
-    1. Typos: "buttn" (Activity 4-3) and "activites" (General Instructions).
-    1. The header comment on the first line says "(README.md)".
 * Activity 4-3: the training arguments still have the comments "Reduced from 2 to 1" and
     "Reduced from 10 to 5 for testing" from testing.
 
