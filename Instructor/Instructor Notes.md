@@ -102,26 +102,6 @@ how to keep it working, and what to cover when delivering it.
 * The script was tested on both branches in a Debian container with the Cloud Shell editor command mocked,
     not in Cloud Shell itself; the extension install and ~/.customize_environment need a check in a real Cloud Shell.
 
-### Google Cloud Shell
-
-* The README's Cloud Shell link clones the repository and opens .assets/resources/gcs_tutorial.md,
-    which walks students through running scripts/gcs_setup.sh once.
-* Cloud Shell keeps only the home directory (5 GB) between sessions, so the setup script installs everything there:
-    1. uv installs the Codespace's Python version (from .devcontainer/Dockerfile) in the home directory
-        and creates .venv with it,
-        so the setup does not depend on the Python version in the Cloud Shell image.
-    1. PyTorch comes from the CPU-only index; the default PyTorch package adds several gigabytes of CUDA libraries
-        that would not fit. The rest of the packages are the versions pinned in pyproject.toml.
-    1. ipykernel is installed from the dev group so the notebooks run in .venv without a prompt.
-    1. The spaCy model and NLTK data go in ~/spacy_data and ~/nltk_data, as in the Codespace.
-    1. /home/student is outside the home directory, so the script also adds the link to ~/.customize_environment,
-        which Cloud Shell runs as root each time the virtual machine starts.
-* The setup uses about 2.2 GB of the 5 GB with the package versions on either branch,
-    leaving room for the Hugging Face model in Activity 4-3 and the students' work.
-* Running the script again only repeats the steps that are not done, so it is also the fix for a broken environment.
-* The script was tested on both branches in a Debian container with the Cloud Shell editor command mocked,
-    not in Cloud Shell itself; the extension install and ~/.customize_environment need a check in a real Cloud Shell.
-
 ## Maintaining the Course
 
 * main is the branch for delivery; it matches the book.
