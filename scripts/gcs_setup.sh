@@ -48,13 +48,6 @@ if ! grep -qF "$link_command" "$HOME/.customize_environment" 2> /dev/null; then
     chmod +x "$HOME/.customize_environment"
 fi
 
-# Add the VS Code extensions (the same ones as the Codespace). They are installed in the home directory.
-
-step "Installing the Visual Studio Code extensions..."
-codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
-"$codeoss" --install-extension ms-python.python --install-extension ms-toolsai.jupyter >> "$log" 2>&1 ||
-    fail "could not install the Visual Studio Code extensions"
-
 # Cloud Shell's Python may not be the version the course requires, so uv installs the Codespace's
 # Python version in the home directory and creates the virtual environment with it.
 
@@ -79,6 +72,15 @@ kernel_pin=$(.venv/bin/python -c "import tomllib; print(next(d for d in tomllib.
     fail "could not read the ipykernel version from pyproject.toml"
 uv pip install --python .venv --torch-backend cpu -e . "$kernel_pin" >> "$log" 2>&1 ||
     fail "could not install the packages in pyproject.toml"
+
+# Add the VS Code extensions (the same ones as the Codespace). They are installed in the home directory.
+# This has to come after .venv is complete: the Jupyter extension may not notice an environment that is
+# created after it starts, and then .venv is missing from Select Kernel > Python Environments.
+
+step "Installing the Visual Studio Code extensions..."
+codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
+"$codeoss" --install-extension ms-python.python --install-extension ms-toolsai.jupyter >> "$log" 2>&1 ||
+    fail "could not install the Visual Studio Code extensions"
 
 # The spaCy model and the NLTK data go in ~/spacy_data and ~/nltk_data, the same as the Codespace.
 
