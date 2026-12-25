@@ -1,32 +1,100 @@
-# Google Cloud Shell Software Installation
-#   - CS always provides x86_64 Debian Linux environment
-#   - Software installation is not preserved, only the file system. This script must be run on every boot.
-#   - CS has no mechanism to launch a script automatically, manual interventions is required.
+#!/usr/bin/env bash
+#
+# Google Cloud Shell setup for CNX0020.
+#   - Cloud Shell keeps only the home directory (5 GB) between sessions: anything installed outside it,
+#     including the /home/student link, is gone when the virtual machine restarts.
+#   - Everything this script installs is in the home directory, so it only has to run once.
+#     It is safe to run again: the steps that are already done are skipped.
+#   - /home/student is re-created at every restart by ~/.customize_environment, which Cloud Shell runs
+#     as root when the virtual machine starts.
 #
 
-# Create dependencies and prepare for the download
+set -o pipefail
 
-pwd=$(pwd)
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+log="$HOME/setup.log"
+# Use the same Python version as the Codespace, from the image in .devcontainer/Dockerfile.
+python_version=$(sed -n 's/^FROM .*python:\([0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' "$project_dir/.devcontainer/Dockerfile")
+spacy_model="en_core_web_sm-3.7.1"
 
-echo "Initializing setup..." | tee ${pwd}/scripts/setup.log
-mkdir -p ~/Downloads ~/.cloudshell
-touch ~/.cloudshell/no-apt-get-warning  # Suppress the CS ephemeral environment warning
+export PATH="$HOME/.local/bin:$PATH"
+export UV_NO_CACHE=1    # Do not keep a second copy of every package in the 5 GB home directory.
 
-# Add required Linux packages.
+step() {
+    echo "$1" | tee -a "$log"
+}
 
-sudo apt-get update
-sudo apt-get install -y python3-tk unzip wget
-
-# Add VS Code extensions (if they are not alreay there). This is installing from a persistent workspace, so
-# the extensions are installed for the cloud shell and will persist across sessions.
-
-echo "Installing Visual Studio Code extensions..." | tee -a ${pwd}/scripts/setup.log
-if ! /google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss --install-extension ms-python.python --install-extension ms-toolsai.jupyter --install-extension ms-python.autopep8 >> ${pwd}/scripts/setup.log 2>&1; then
-    echo "Failed to install Visual Studio Code extension for Python." | tee -a ${pwd}/scripts/setup.log
+fail() {
+    echo "Setup failed: $1. See $log for the details." | tee -a "$log"
     exit 1
+}
+
+cd "$project_dir" || exit 1
+echo "Setting up $project_dir ($(date))" | tee "$log"
+[ -n "$python_version" ] || fail "could not read the Python version from .devcontainer/Dockerfile"
+mkdir -p "$HOME/.cloudshell"
+touch "$HOME/.cloudshell/no-apt-get-warning"    # Suppress the Cloud Shell ephemeral environment warning.
+
+# Link /home/student to the home directory for the absolute paths in the book. The link is outside
+# the home directory, so ~/.customize_environment creates it again every time the machine starts.
+
+step "Linking /home/student to $HOME..."
+sudo ln -sfn "$HOME" /home/student || fail "could not create /home/student"
+link_command="ln -sfn '$HOME' /home/student    # CNX0020"
+
+if ! grep -qF "$link_command" "$HOME/.customize_environment" 2> /dev/null; then
+    [ -s "$HOME/.customize_environment" ] || echo "#!/bin/sh" > "$HOME/.customize_environment"
+    echo "$link_command" >> "$HOME/.customize_environment"
+    chmod +x "$HOME/.customize_environment"
 fi
 
-echo "Creating Python virtual environment..." | tee -a ${pwd}/scripts/setup.log
-(sudo ln -sfn "$HOME" /home/student && python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "${pwd}/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')") 2>&1 | tee -a ${pwd}/scripts/setup.log
+# Add the VS Code extensions (the same ones as the Codespace). They are installed in the home directory.
 
-echo "Setup completed successfully." | tee -a ${pwd}/scripts/setup.log
+step "Installing the Visual Studio Code extensions..."
+codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
+"$codeoss" --install-extension ms-python.python --install-extension ms-toolsai.jupyter >> "$log" 2>&1 ||
+    fail "could not install the Visual Studio Code extensions"
+
+# Cloud Shell's Python may not be the version the course requires, so uv installs the Codespace's
+# Python version in the home directory and creates the virtual environment with it.
+
+if ! command -v uv > /dev/null; then
+    step "Installing uv..."
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh >> "$log" 2>&1 || fail "could not install uv"
+fi
+
+if [ "$(.venv/bin/python -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2> /dev/null)" != "$python_version" ]; then
+    step "Creating the Python $python_version virtual environment..."
+    uv venv --clear --seed --python "$python_version" --managed-python .venv >> "$log" 2>&1 ||
+        fail "could not create the virtual environment"
+fi
+
+# Install the packages pinned in pyproject.toml. Cloud Shell has no GPU, and the default PyTorch package
+# pulls in several gigabytes of CUDA libraries that do not fit in the home directory, so PyTorch comes
+# from the CPU-only index; its CPU build (e.g. 2.15.0+cpu) satisfies the pinned version.
+# ipykernel (from the dev group in pyproject.toml) lets the Jupyter extension run notebooks in .venv.
+
+step "Installing the Python packages (this takes several minutes the first time)..."
+kernel_pin=$(.venv/bin/python -c "import tomllib; print(next(d for d in tomllib.load(open('pyproject.toml', 'rb'))['dependency-groups']['dev'] if d.startswith('ipykernel')))") ||
+    fail "could not read the ipykernel version from pyproject.toml"
+uv pip install --python .venv --torch-backend cpu -e . "$kernel_pin" >> "$log" 2>&1 ||
+    fail "could not install the packages in pyproject.toml"
+
+# The spaCy model and the NLTK data go in ~/spacy_data and ~/nltk_data, the same as the Codespace.
+
+if [ ! -d "$HOME/spacy_data/en_core_web_sm" ]; then
+    step "Installing the spaCy model..."
+    mkdir -p "$HOME/spacy_data"
+    wheel="$HOME/spacy_data/$spacy_model-py3-none-any.whl"
+    { curl -LsSf -o "$wheel" "https://github.com/explosion/spacy-models/releases/download/$spacy_model/$spacy_model-py3-none-any.whl" &&
+        .venv/bin/python -m zipfile -e "$wheel" "$HOME/spacy_data" && rm -f "$wheel"; } >> "$log" 2>&1 ||
+        fail "could not install the spaCy model"
+fi
+
+if [ ! -d "$HOME/nltk_data/tokenizers/punkt" ]; then
+    step "Installing the NLTK data..."
+    .venv/bin/python -c "import os, nltk; nltk.download('punkt', download_dir = os.path.expanduser('~/nltk_data'))" >> "$log" 2>&1 ||
+        fail "could not download the NLTK data"
+fi
+
+step "Setup completed successfully. The home directory uses $(du -sh "$HOME" 2> /dev/null | cut -f1) of 5 GB."

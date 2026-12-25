@@ -10,6 +10,7 @@ how to keep it working, and what to cover when delivering it.
     * [Path Names](#path-names)
     * [Snippets](#snippets)
     * [Library Versions](#library-versions)
+    * [Google Cloud Shell](#google-cloud-shell)
 * [Maintaining the Course](#maintaining-the-course)
 * [Open Items](#open-items)
 * [Delivery Notes](#delivery-notes)
@@ -40,7 +41,8 @@ how to keep it working, and what to cover when delivering it.
 * The activity notebooks use relative path names, e.g. "data/...".
 * The solution notebooks are one folder down in Solutions/, so they use "../data/...".
 * The snippets use the paths for the activity notebooks, "data/...".
-* /home/student is a link to /home/vscode in the sandbox (set up in devcontainer.json and gcs_setup.sh),
+* /home/student is a link to the home directory in the sandbox (/home/vscode in the Codespace),
+    set up by devcontainer.json and gcs_setup.sh,
     so absolute paths from the book that start with /home/student also resolve.
 * The spaCy model is installed in ~/spacy_data and the NLTK data in ~/nltk_data when the sandbox is created.
 
@@ -68,11 +70,37 @@ how to keep it working, and what to cover when delivering it.
     to produce the output shown in the book (see *Code Changes from the Book* below).
     The solution notebooks and snippets already include these changes.
 
+### Google Cloud Shell
+
+* The README's Cloud Shell link clones the repository and opens .assets/resources/gcs_tutorial.md,
+    which walks students through running scripts/gcs_setup.sh once.
+* Cloud Shell keeps only the home directory (5 GB) between sessions, so the setup script installs everything there:
+    1. uv installs the Codespace's Python version (from .devcontainer/Dockerfile) in the home directory
+        and creates .venv with it,
+        so the setup does not depend on the Python version in the Cloud Shell image.
+    1. PyTorch comes from the CPU-only index; the default PyTorch package adds several gigabytes of CUDA libraries
+        that would not fit. The rest of the packages are the versions pinned in pyproject.toml.
+    1. ipykernel is installed from the dev group so the notebooks run in .venv without a prompt.
+    1. The spaCy model and NLTK data go in ~/spacy_data and ~/nltk_data, as in the Codespace.
+    1. /home/student is outside the home directory, so the script also adds the link to ~/.customize_environment,
+        which Cloud Shell runs as root each time the virtual machine starts.
+* The setup uses about 2.2 GB of the 5 GB with the package versions on either branch,
+    leaving room for the Hugging Face model in Activity 4-3 and the students' work.
+* Running the script again only repeats the steps that are not done, so it is also the fix for a broken environment.
+* The script was tested on both branches in a Debian container with the Cloud Shell editor command mocked,
+    not in Cloud Shell itself; the extension install and ~/.customize_environment need a check in a real Cloud Shell.
+
 ## Maintaining the Course
 
+* main is the branch for delivery; it matches the book.
+    update_package_code_changes holds the library updates for when the book is revised: pyproject.toml,
+    the Codespace Python version, the solution notebooks, the 4-3 and 8-2 notebooks, the snippets,
+    and the notes about those changes in Activity Instruction Updates.md and these notes.
+    Everything else is the same on both branches; make other changes on main and merge main into the update branch.
 * If a solution notebook changes, update the matching CDSP/Snippets file by hand.
     The scripts used to generate the snippets and check them against the book were not saved;
     keep them (e.g. in .reference/ or scripts/) if this needs to be automated.
+* Changes to the sandbox setup go in both .devcontainer/devcontainer.json (Codespaces) and scripts/gcs_setup.sh (Cloud Shell).
 * If the library versions in pyproject.toml are changed, re-run the solution notebooks and re-check the activities
     against the book; all four of the current code changes came from library version differences.
 * The activity code in the book is all images, so it cannot be copied and can only be checked against the
@@ -81,7 +109,7 @@ how to keep it working, and what to cover when delivering it.
 ## Open Items
 
 * Activity Instruction Updates.md:
-    1. The Activity 2-7 note says /home/student does not exist in the sandbox; it is now a link to /home/vscode.
+    1. The Activity 2-7 note says /home/student does not exist in the sandbox; it is now a link to the home directory.
     1. Typos: "buttn" (Activity 4-3) and "activites" (General Instructions).
     1. The header comment on the first line says "(README.md)".
 
