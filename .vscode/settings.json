@@ -14,5 +14,6 @@
     "[jupyter]": {
         "editor.defaultFormatter": "ms-python.python"
     },
-    "python-envs.defaultEnvManager": "ms-python.python:venv"
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "geminicodeassist.enable": false
 }
