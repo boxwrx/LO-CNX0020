@@ -96,19 +96,14 @@ how to keep it working, and what to cover when delivering it.
     1. The spaCy model and NLTK data go in ~/spacy_data and ~/nltk_data, as in the Codespace.
     1. /home/student is outside the home directory, so the script also adds the link to ~/.customize_environment,
         which Cloud Shell runs as root each time the virtual machine starts.
-* The setup uses about 2.2 GB of the 5 GB with the package versions on either branch,
+* The setup uses about 2.2 GB of the 5 GB,
     leaving room for the Hugging Face model in Activity 4-3 and the students' work.
 * Running the script again only repeats the steps that are not done, so it is also the fix for a broken environment.
-* The script was tested on both branches in a Debian container with the Cloud Shell editor command mocked,
+* The script was tested in a Debian container with the Cloud Shell editor command mocked,
     not in Cloud Shell itself; the extension install and ~/.customize_environment need a check in a real Cloud Shell.
 
 ## Maintaining the Course
 
-* main is the branch for delivery; it matches the book.
-    update_package_code_changes holds the library updates for when the book is revised: pyproject.toml,
-    the Codespace Python version, the solution notebooks, the 4-3 and 8-2 notebooks, the snippets,
-    and the notes about those changes in Activity Instruction Updates.md and these notes.
-    Everything else is the same on both branches; make other changes on main and merge main into the update branch.
 * If a solution notebook changes, update the matching CDSP/Snippets file by hand.
     The scripts used to generate the snippets and check them against the book were not saved;
     keep them (e.g. in .reference/ or scripts/) if this needs to be automated.
