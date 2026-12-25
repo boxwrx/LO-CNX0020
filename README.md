@@ -43,7 +43,7 @@ Pick the one which best serves your needs:
 
 ### <sup>&#9312;</sup> Run in a virtual GitHub Codespace:
 <blockquote>
-    A Codespace is a Docker cotnainer running in a Debian Linux virtual computer at GitHub.
+    A Codespace is a Docker container running in a Debian Linux virtual computer at GitHub.
     You must be signed onto a personal GitHub account to launch the Codespace.
     Do not use an enterprise account, it may be restricted for running Codespace, or GitHub may charge the account for the Codespace.<br><br>
     If you are looking at this repository open in GitHub follow these steps:<br><br>
@@ -53,7 +53,7 @@ Pick the one which best serves your needs:
         <li>If it shows the green button to <i>Create codespace on main</i> click it, or click the "+" on the Codespace bar.</li>
         <li>In the new browser tab wait for the Codespace to be built.
             It will take a minimum of three to five minutes.
-            A popup will appear poup asking if you trust the authors:<br>
+            A popup will appear asking if you trust the authors:<br>
             <img alt="VS Code Trust Authors" src="./.assets/images/vscode-trust-authors.png" /><br>
             Click the "Trust Folder & Continue" button.</li>
         <li>You may see a "toast" window (a popup at the lower right) complaining about the selected python:<br>
@@ -84,7 +84,7 @@ Pick the one which best serves your needs:
     <ol>
         <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Continue</i>.</li>
         <li>If an <i>Authorize Cloud Shell</i> dialog appears click <i>Authorize</i>.</li>
-        <li>A <i>Cloud Shell Tutorial</i> will appear on the right side of the brower window.
+        <li>A <i>Cloud Shell Tutorial</i> will appear on the right side of the browser window.
         Continue with the instructions provided there.</li>
     </ol>
     The workspace will persist in your Google Cloud Shell until it is deleted.<br><br>

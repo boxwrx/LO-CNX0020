@@ -12,7 +12,6 @@ how to keep it working, and what to cover when delivering it.
     * [Library Versions](#library-versions)
     * [Google Cloud Shell](#google-cloud-shell)
 * [Maintaining the Course](#maintaining-the-course)
-* [Open Items](#open-items)
 * [Delivery Notes](#delivery-notes)
     * [General](#general)
     * [Activity 2-1](#activity-2-1)
@@ -100,13 +99,6 @@ how to keep it working, and what to cover when delivering it.
     against the book; all four of the current code changes came from library version differences.
 * The activity code in the book is all images, so it cannot be copied and can only be checked against the
     solutions with OCR. Ask the courseware vendor for the activity code as text (or snippet files) with the book.
-
-## Open Items
-
-* Activity Instruction Updates.md:
-    1. The Activity 2-7 note says /home/student does not exist in the sandbox; it is now a link to the home directory.
-    1. Typos: "buttn" (Activity 4-3) and "activites" (General Instructions).
-    1. The header comment on the first line says "(README.md)".
 
 ## Delivery Notes
 
