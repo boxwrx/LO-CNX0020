@@ -12,6 +12,10 @@ This file is in the *CDSP/00 Instructions* folder in the sandbox.
 
 ## General Instructions
 
+1. Jupyter notebooks are used extensively for the activities in this course.
+    If you are not familiar with them, review the instructions here:
+    [./Jupyter Notebook Tutorial.ipynb](./Jupyter%20Notebook%20Tutorial.ipynb).
+
 1. The lesson folder names in the sandbox have been modified from the original course data folder names
     with the lesson-activity name prepended, e.g. "ETL" is "02-1 ETL".
     This was done to organize the lesson folders in the order they will appear in the activities.
@@ -30,11 +34,11 @@ This file is in the *CDSP/00 Instructions* folder in the sandbox.
 1. Skip steps 1 through 2-a, these are to launch the virtual computer to begin.
     You are already using the virtual computer here in VS Code.
     The Jupyter Notebook does not need to be opened in step 2-a, the files will open in VS Code.
-1. 2-c: The instructions to "select" mean expand the CDSP folder and the ETL folder under it.
+1. 2-c: The instructions to "select" mean expand the CDSP folder and the "02-1 ETL" folder under it.
 1. 2-d: double-click on the *Extracting, Transforming, and Loading Data.ipynb* file to open it; single-clicking files
     will open them, but they will automatically close if you open another file.
     Double-click tells VS Code to keep the file open until you close it.
-1. 2-e: Ignore these instructions. Click on the ellipsis (...) at the top of the Jupyter Notebook page in VS Code to expand the context menu.
+1. 2-e: Ignore these instructions. Instead, click on the ellipsis (...) at the top of the Jupyter Notebook page in VS Code to expand the context menu.
     Click the *Line Numbers* option.
 1. In step 3-b, running the cell will require you to select a Python kernel.
     In the popup choose <i>Python environments</i>:<br>
@@ -42,7 +46,7 @@ This file is in the *CDSP/00 Instructions* folder in the sandbox.
     then select the environment that begins with <i>.venv</i>:<br>
     ![Select Kernel Kernel](../../.assets/images/vscode-select-kernel-kernel.png)
 1. Follow the remainder of the instructions in steps 2-d through 6 as they stand.
-1. In the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
+1. For the remainder of the activities in the book ignore any instructions to open Jupyter Notebook, search for a *.ipynb* file, and open it.
     Instead, locate the indicated file in the *Explorer* panel and open it in VS Code.
 
 ### Activity 2-7
@@ -171,15 +175,10 @@ The code is longer than the book's; copy it from *CDSP/Snippets/A07.txt*.
 1. 1-d: Find the "Run All" button at the top of the notebook window in VS Code and click it.
 1. 1-e: When the last cell executes the website is launched.
     Follow the instructions to scroll down to the last cell and click on the link to open the website.
-<<<<<<< HEAD
-    VS Code will also popup a "toast" dialog to prompt you that the application on port 5000 and give you a button to click.
-    Additionally, the URL is to located with port 5000 in the *Ports* panel next to the terminal.
-1. Step 6: scikit-plot does not work with the current libraries, so the web app draws the lift chart
-    with NumPy and Matplotlib instead of `skplt.metrics.plot_lift_curve()`; it draws the same chart.
-=======
     VS Code will also pop up a "toast" notification that the application is running on port 5000, with a button to open it.
     The URL is also listed with port 5000 in the *Ports* panel next to the terminal.
->>>>>>> main
+1. Step 6: scikit-plot does not work with the current libraries, so the web app draws the lift chart
+    with NumPy and Matplotlib instead of `skplt.metrics.plot_lift_curve()`; it draws the same chart.
 1. Step 8: Ignore these instructions.
     The run cell option in the last cell has changed to a square stop button, and the *Run All* at the top of the window
     is now "*Interrupt*".

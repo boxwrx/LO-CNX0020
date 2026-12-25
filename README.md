@@ -4,9 +4,10 @@
 
 ![Logical Operations](./.assets/images/logical-operations.png)
 <div align="right">
-    This lab environment has been built for Logical Operations by <a href="https://github.com/boxwrx">Box Works</a>
+    This activity environment has been built for Logical Operations by <a href="https://github.com/boxwrx">Box Works</a>
     <img alt="Box Works" src="./.assets/images/box-small.png" />
 </div>
+<br>
 
 # CNX0020: CertNexus Certified Data Science Practitioner
 
@@ -88,7 +89,7 @@ Pick the one which best serves your needs:
         Continue with the instructions provided there.</li>
     </ol>
     The workspace will persist in your Google Cloud Shell until it is deleted.<br><br>
-    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click if you want to open it in a new tab).<br>
+    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_open_in_editor=README.md&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click if you want to open it in a new tab).<br>
     <h4>Restarting Google Cloud Shell</h4>
     If your environment times out and you cannot reconnect in the browser tab, or if you shut down the browser and want to get back to your work,
     use <a href="https://ide.cloud.google.com">https://ide.cloud.google.com</a> to launch the environment with the IDE.
