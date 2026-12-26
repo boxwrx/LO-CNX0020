@@ -66,7 +66,7 @@ Pick the one which best serves your needs:
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› project_dir="$PWD" && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "$project_dir/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')"<br><br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› sudo ln -sfn /home/vscode /home/student && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && mkdir -p .venv/spacy_data .venv/nltk_data && wget -q -O .venv/en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o .venv/en_core_web_sm-3.7.1-py3-none-any.whl -d .venv/spacy_data && rm .venv/en_core_web_sm-3.7.1-py3-none-any.whl && .venv/bin/python -c "import nltk;nltk.download('punkt', download_dir='.venv/nltk_data')" && ln -sfn "$PWD/.venv/spacy_data" /home/student/spacy_data && ln -sfn "$PWD/.venv/nltk_data" /home/student/nltk_data<br><br>
         <li>Watch the spinner at the left of the command line, when it is spinning the command is still running.
             There may be a prompt saying the post-installation command is finished, asking you to press any key.
             Or it may simply reset the terminal window resets to an empty command prompt that begins with <code>((.venv) )</code>,
@@ -89,7 +89,7 @@ Pick the one which best serves your needs:
         Continue with the instructions provided there.</li>
     </ol>
     The workspace will persist in your Google Cloud Shell until it is deleted.<br><br>
-    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click if you want to open it in a new tab).<br>
+    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click and select "Open Link in New Tab" if you want to open it in a new tab).<br>
     <h4>Restarting Google Cloud Shell</h4>
     If your environment times out and you cannot reconnect in the browser tab, or if you shut down the browser and want to get back to your work,
     use <a href="https://ide.cloud.google.com">https://ide.cloud.google.com</a> to launch the environment with the IDE.
@@ -118,7 +118,7 @@ Pick the one which best serves your needs:
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› project_dir="$PWD" && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && cd "$HOME" && mkdir -p spacy_data nltk_data && wget -q -O en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o en_core_web_sm-3.7.1-py3-none-any.whl -d spacy_data && "$project_dir/.venv/bin/python" -c "import os,nltk;nltk.download('punkt', download_dir=os.environ['HOME']+'/nltk_data')"<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› sudo ln -sfn /home/vscode /home/student && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && mkdir -p .venv/spacy_data .venv/nltk_data && wget -q -O .venv/en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o .venv/en_core_web_sm-3.7.1-py3-none-any.whl -d .venv/spacy_data && rm .venv/en_core_web_sm-3.7.1-py3-none-any.whl && .venv/bin/python -c "import nltk;nltk.download('punkt', download_dir='.venv/nltk_data')" && ln -sfn "$PWD/.venv/spacy_data" /home/student/spacy_data && ln -sfn "$PWD/.venv/nltk_data" /home/student/nltk_data<br><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>

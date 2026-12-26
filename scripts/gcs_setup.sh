@@ -89,20 +89,30 @@ codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
 "$codeoss" --install-extension ms-python.python --install-extension ms-toolsai.jupyter >> "$log" 2>&1 ||
     fail "could not install the Visual Studio Code extensions"
 
-# The spaCy model and the NLTK data go in ~/spacy_data and ~/nltk_data, the same as the Codespace.
+# The spaCy model and the NLTK data go in .venv, the same as the Codespace, with links to them in
+# /home/student (the home directory) because the notebooks and the book look for them there.
+# Earlier versions of this script put the real folders in the home directory; those are moved into .venv.
 
-if [ ! -d "$HOME/spacy_data/en_core_web_sm" ]; then
+for data in spacy_data nltk_data; do
+    if [ -d "/home/student/$data" ] && [ ! -L "/home/student/$data" ]; then
+        [ ! -e ".venv/$data" ] || fail "$HOME/$data is a folder, not a link to .venv/$data; remove or rename it and run the script again"
+        mv "/home/student/$data" ".venv/$data" || fail "could not move $HOME/$data into .venv"
+    fi
+    mkdir -p ".venv/$data"
+    ln -sfn "$project_dir/.venv/$data" "/home/student/$data" || fail "could not link $HOME/$data to .venv/$data"
+done
+
+if [ ! -d .venv/spacy_data/en_core_web_sm ]; then
     step "Installing the spaCy model..."
-    mkdir -p "$HOME/spacy_data"
-    wheel="$HOME/spacy_data/$spacy_model-py3-none-any.whl"
+    wheel=".venv/$spacy_model-py3-none-any.whl"
     { curl -LsSf -o "$wheel" "https://github.com/explosion/spacy-models/releases/download/$spacy_model/$spacy_model-py3-none-any.whl" &&
-        .venv/bin/python -m zipfile -e "$wheel" "$HOME/spacy_data" && rm -f "$wheel"; } >> "$log" 2>&1 ||
+        .venv/bin/python -m zipfile -e "$wheel" .venv/spacy_data && rm -f "$wheel"; } >> "$log" 2>&1 ||
         fail "could not install the spaCy model"
 fi
 
-if [ ! -d "$HOME/nltk_data/tokenizers/punkt" ]; then
+if [ ! -d .venv/nltk_data/tokenizers/punkt ]; then
     step "Installing the NLTK data..."
-    .venv/bin/python -c "import os, nltk; nltk.download('punkt', download_dir = os.path.expanduser('~/nltk_data'))" >> "$log" 2>&1 ||
+    .venv/bin/python -c "import nltk; nltk.download('punkt', download_dir = '.venv/nltk_data')" >> "$log" 2>&1 ||
         fail "could not download the NLTK data"
 fi
 

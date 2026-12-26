@@ -43,7 +43,8 @@ how to keep it working, and what to cover when delivering it.
 * /home/student is a link to the home directory in the sandbox (/home/vscode in the Codespace),
     set up by devcontainer.json and gcs_setup.sh,
     so absolute paths from the book that start with /home/student also resolve.
-* The spaCy model is installed in ~/spacy_data and the NLTK data in ~/nltk_data when the sandbox is created.
+* The spaCy model is installed in .venv/spacy_data and the NLTK data in .venv/nltk_data when the sandbox is created,
+    with links to them at /home/student/spacy_data and /home/student/nltk_data (~/spacy_data and ~/nltk_data).
 
 ### Snippets
 
@@ -80,7 +81,7 @@ how to keep it working, and what to cover when delivering it.
     1. PyTorch comes from the CPU-only index; the default PyTorch package adds several gigabytes of CUDA libraries
         that would not fit. The rest of the packages are the versions pinned in pyproject.toml.
     1. ipykernel is installed from the dev group so the notebooks run in .venv without a prompt.
-    1. The spaCy model and NLTK data go in ~/spacy_data and ~/nltk_data, as in the Codespace.
+    1. The spaCy model and NLTK data go in .venv with links in /home/student, as in the Codespace.
     1. /home/student is outside the home directory, so the script also adds the link to ~/.customize_environment,
         which Cloud Shell runs as root each time the virtual machine starts.
 * The setup uses about 2.2 GB of the 5 GB,
