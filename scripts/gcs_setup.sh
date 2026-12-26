@@ -32,6 +32,13 @@ fail() {
 cd "$project_dir" || exit 1
 echo "Setting up $project_dir ($(date))" | tee "$log"
 [ -n "$python_version" ] || fail "could not read the Python version from .devcontainer/Dockerfile"
+
+# The codeoss command only works in a terminal inside the editor, where VSCODE_IPC_HOOK_CLI is set. In the
+# Cloud Shell terminal it only prints a message, so check now instead of after the long package install.
+
+[ -n "$VSCODE_IPC_HOOK_CLI" ] ||
+    fail "this is not the editor's terminal. From the editor menu choose Terminal > New Terminal and run the script there"
+
 mkdir -p "$HOME/.cloudshell"
 touch "$HOME/.cloudshell/no-apt-get-warning"    # Suppress the Cloud Shell ephemeral environment warning.
 
@@ -74,29 +81,46 @@ uv pip install --python .venv --torch-backend cpu -e . "$kernel_pin" >> "$log" 2
     fail "could not install the packages in pyproject.toml"
 
 # Add the VS Code extensions (the same ones as the Codespace). They are installed in the home directory.
-# This has to come after .venv is complete: the Jupyter extension may not notice an environment that is
-# created after it starts, and then .venv is missing from Select Kernel > Python Environments.
+# They are installed after .venv is complete so they can find it when they start, but that is not enough:
+# .venv may still be missing from Select Kernel > Python Environments until the window is reloaded, so
+# gcs_tutorial.md has a step for that.
 
 step "Installing the Visual Studio Code extensions..."
 codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
 "$codeoss" --install-extension ms-python.python --install-extension ms-toolsai.jupyter >> "$log" 2>&1 ||
     fail "could not install the Visual Studio Code extensions"
 
-# The spaCy model and the NLTK data go in ~/spacy_data and ~/nltk_data, the same as the Codespace.
+# The spaCy model and the NLTK data go in .venv, the same as the Codespace, with links to them in
+# /home/student (the home directory) because the notebooks and the book look for them there.
+# Earlier versions of this script put the real folders in the home directory; those are moved into .venv.
 
-if [ ! -d "$HOME/spacy_data/en_core_web_sm" ]; then
+for data in spacy_data nltk_data; do
+    if [ -d "/home/student/$data" ] && [ ! -L "/home/student/$data" ]; then
+        [ ! -e ".venv/$data" ] || fail "$HOME/$data is a folder, not a link to .venv/$data; remove or rename it and run the script again"
+        mv "/home/student/$data" ".venv/$data" || fail "could not move $HOME/$data into .venv"
+    fi
+    mkdir -p ".venv/$data"
+    ln -sfn "$project_dir/.venv/$data" "/home/student/$data" || fail "could not link $HOME/$data to .venv/$data"
+done
+
+if [ ! -d .venv/spacy_data/en_core_web_sm ]; then
     step "Installing the spaCy model..."
-    mkdir -p "$HOME/spacy_data"
-    wheel="$HOME/spacy_data/$spacy_model-py3-none-any.whl"
+    wheel=".venv/$spacy_model-py3-none-any.whl"
     { curl -LsSf -o "$wheel" "https://github.com/explosion/spacy-models/releases/download/$spacy_model/$spacy_model-py3-none-any.whl" &&
-        .venv/bin/python -m zipfile -e "$wheel" "$HOME/spacy_data" && rm -f "$wheel"; } >> "$log" 2>&1 ||
+        .venv/bin/python -m zipfile -e "$wheel" .venv/spacy_data && rm -f "$wheel"; } >> "$log" 2>&1 ||
         fail "could not install the spaCy model"
 fi
 
-if [ ! -d "$HOME/nltk_data/tokenizers/punkt" ]; then
+if [ ! -d .venv/nltk_data/tokenizers/punkt ]; then
     step "Installing the NLTK data..."
-    .venv/bin/python -c "import os, nltk; nltk.download('punkt', download_dir = os.path.expanduser('~/nltk_data'))" >> "$log" 2>&1 ||
+    .venv/bin/python -c "import nltk; nltk.download('punkt', download_dir = '.venv/nltk_data')" >> "$log" 2>&1 ||
         fail "could not download the NLTK data"
 fi
+
+# Open the README. The editor has finished loading by now, so it opens in the Markdown preview set in
+# .vscode/settings.json; when the Cloud Shell launch link opens it, it comes up as plain text.
+
+step "Opening the README..."
+"$codeoss" "$project_dir/README.md" >> "$log" 2>&1 || step "Could not open the README; open it from the Explorer panel."
 
 step "Setup completed successfully. The home directory uses $(du -sh "$HOME" 2> /dev/null | cut -f1) of 5 GB."
