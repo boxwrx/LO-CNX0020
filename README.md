@@ -115,10 +115,12 @@ Pick the one which best serves your needs:
             command to manually launch the project in a local Docker container.</li>
     </ol>
     Wait for the post-installation command in the embedded terminal window at the bottom of VS Code to complete running before proceeding:<br><br>
+    <blockquote>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use Cmd/Ctrl + Shift + P -> View Creation Log to see full logs<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔ Finishing up...<br>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;⠼ Running postCreateCommand...<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› sudo ln -sfn /home/vscode /home/student && python3 -m venv --clear .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -e . && mkdir -p .venv/spacy_data .venv/nltk_data && wget -q -O .venv/en_core_web_sm-3.7.1-py3-none-any.whl https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl && unzip -q -o .venv/en_core_web_sm-3.7.1-py3-none-any.whl -d .venv/spacy_data && rm .venv/en_core_web_sm-3.7.1-py3-none-any.whl && .venv/bin/python -c "import nltk;nltk.download('punkt', download_dir='.venv/nltk_data')" && ln -sfn "$PWD/.venv/spacy_data" /home/student/spacy_data && ln -sfn "$PWD/.venv/nltk_data" /home/student/nltk_data<br><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;› sudo ln -sfn /home/vscode /home/student && python3 -m venv --clear .venv ...
+    </blockquote><br>
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>
