@@ -33,7 +33,7 @@ Cloud Shell does not run the setup automatically, so follow these steps:
     in the vertical IDE <i>Activity Bar</i> at the left click on the <i>pages</i> icon at the top to
     open the view in the <i>Side bar</i> to the right of the <i>Activity Bar</i>.
 1. In the Explorer panel expand the <i>CDSP/00 Instructions</i> folder and double-click
-    the file <i>Activity Instruction Updates.md</i> file.
+    the file <i>Activity Instruction Updates.md</i>.
     This contains the instructions to adjust the activities in the book to this environment, and
     a link to a tutorial to use the Jupyter Notebooks.
 1. If the Cloud Shell is paused and restarted, this script does not need to be re-executed.

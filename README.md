@@ -37,7 +37,7 @@ Refer to these [modifications to the activity instructions](./CDSP/00%20Instruct
 
 The environment is designed to be cloud-hosted or started in a local docker container.
 A virtual Python environment will be established at launch in the *.venv* folder.
-The VS Code configuration file *settings.json* uses *.venv* as the default Python interpreter for the sandbox.
+Select *.venv* as the kernel when you run a Jupyter notebook.
 
 There are three ways to initialize and use the development environment.
 Pick the one which best serves your needs:
@@ -83,7 +83,7 @@ Pick the one which best serves your needs:
     Do not use an enterprise account, it may be restricted for running a Cloud Shell, or Google may charge the account for the Cloud Shell usage.<br><br>
     After clicking on the link below, once the cloud shell starts in a new browser tab follow these instructions:<br><br>
     <ol>
-        <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Continue</i>:<br>
+        <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Confirm</i>:<br>
             <img alt="Cloud Shell Trust Repo" src="./.assets/images/cloudshell_trust_repo.png" /></li>
         <li>If an <i>Authorize Cloud Shell</i> dialog appears click <i>Authorize</i>:<br>
             <img alt="Cloud Shell Authorize" src="./.assets/images/cloudshell_authorize.png" /></li>
