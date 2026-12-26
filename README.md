@@ -124,8 +124,8 @@ Pick the one which best serves your needs:
     When that finishes the terminal prompts will disappear.
     You will be left with a terminal command prompt that begins with *((.venv) )*, indicating the Python virtual
     environment is enabled and selected.<br><br>
-    The repository is linked to the Docker container.
-        Any work performed in the container will persist in the repository.<br><br>
+    The local copy of the repository is linked to the Docker container.
+        Any work performed in the container will persist in that repository.<br><br>
     If more details are desired there are several documentation paths to understanding this setup; Docker, Docker Desktop, and integrating a dev container with VS Code:<br>
     <ol type="a">
         <li>Docker Documentation (start with "Docker Basics"): <a href="https://docs.docker.com">https://docs.docker.com</a></li>
