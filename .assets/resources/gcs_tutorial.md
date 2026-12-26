@@ -32,6 +32,8 @@ Cloud Shell does not run the setup automatically, so follow these steps:
 1. The activities are in the <i>CDSP</i> folder.
     When you open a notebook, click <i>Select Kernel</i> at the top right of the notebook if it does not show <i>.venv</i>,
     and pick the <i>.venv</i> Python environment.
+1. In the Explorer panel open the file <i>Activity Instruction Updates.md</i> in the <i>CDSP/00 Instructions</i> folder.
+    It has the changes to the activity instructions in the book, so keep it open while you work on the activities.
 1. Close this window when these tasks are complete.
 
 You do not need to run the setup again after Cloud Shell restarts.

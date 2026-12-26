@@ -32,6 +32,13 @@ fail() {
 cd "$project_dir" || exit 1
 echo "Setting up $project_dir ($(date))" | tee "$log"
 [ -n "$python_version" ] || fail "could not read the Python version from .devcontainer/Dockerfile"
+
+# The codeoss command only works in a terminal inside the editor, where VSCODE_IPC_HOOK_CLI is set. In the
+# Cloud Shell terminal it only prints a message, so check now instead of after the long package install.
+
+[ -n "$VSCODE_IPC_HOOK_CLI" ] ||
+    fail "this is not the editor's terminal. From the editor menu choose Terminal > New Terminal and run the script there"
+
 mkdir -p "$HOME/.cloudshell"
 touch "$HOME/.cloudshell/no-apt-get-warning"    # Suppress the Cloud Shell ephemeral environment warning.
 
@@ -98,5 +105,11 @@ if [ ! -d "$HOME/nltk_data/tokenizers/punkt" ]; then
     .venv/bin/python -c "import os, nltk; nltk.download('punkt', download_dir = os.path.expanduser('~/nltk_data'))" >> "$log" 2>&1 ||
         fail "could not download the NLTK data"
 fi
+
+# Open the README. The editor has finished loading by now, so it opens in the Markdown preview set in
+# .vscode/settings.json; when the Cloud Shell launch link opens it, it comes up as plain text.
+
+step "Opening the README..."
+"$codeoss" "$project_dir/README.md" >> "$log" 2>&1 || step "Could not open the README; open it from the Explorer panel."
 
 step "Setup completed successfully. The home directory uses $(du -sh "$HOME" 2> /dev/null | cut -f1) of 5 GB."
