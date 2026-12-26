@@ -83,13 +83,16 @@ Pick the one which best serves your needs:
     Do not use an enterprise account, it may be restricted for running a Cloud Shell, or Google may charge the account for the Cloud Shell usage.<br><br>
     After clicking on the link below, once the cloud shell starts in a new browser tab follow these instructions:<br><br>
     <ol>
-        <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Continue</i>.</li>
-        <li>If an <i>Authorize Cloud Shell</i> dialog appears click <i>Authorize</i>.</li>
+        <li>In the <i>Open in Cloud Shell</i> dialog check "Trust repo" and click <i>Continue</i>:<br>
+            <img alt="Cloud Shell Trust Repo" src="./.assets/images/cloudshell_trust_repo.png" /></li>
+        <li>If an <i>Authorize Cloud Shell</i> dialog appears click <i>Authorize</i>:<br>
+            <img alt="Cloud Shell Authorize" src="./.assets/images/cloudshell_authorize.png" /></li>
         <li>A <i>Cloud Shell Tutorial</i> will appear on the right side of the browser window.
         Continue with the instructions provided there.</li>
     </ol>
     The workspace will persist in your Google Cloud Shell until it is deleted.<br><br>
-    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a> (right-click and select "Open Link in New Tab" if you want to open it in a new tab).<br>
+    <a href="https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/boxwrx/LO-CNX0020&cloudshell_workspace=.&cloudshell_tutorial=.assets/resources/gcs_tutorial.md">Click this link to launch this repository in Google Cloud Shell in the browser</a>;
+    right-click and select "Open Link in New Tab" if you want to open it in a new tab.
     <h4>Restarting Google Cloud Shell</h4>
     If your environment times out and you cannot reconnect in the browser tab, or if you shut down the browser and want to get back to your work,
     use <a href="https://ide.cloud.google.com">https://ide.cloud.google.com</a> to launch the environment with the IDE.

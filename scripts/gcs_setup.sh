@@ -81,8 +81,9 @@ uv pip install --python .venv --torch-backend cpu -e . "$kernel_pin" >> "$log" 2
     fail "could not install the packages in pyproject.toml"
 
 # Add the VS Code extensions (the same ones as the Codespace). They are installed in the home directory.
-# This has to come after .venv is complete: the Jupyter extension may not notice an environment that is
-# created after it starts, and then .venv is missing from Select Kernel > Python Environments.
+# They are installed after .venv is complete so they can find it when they start, but that is not enough:
+# .venv may still be missing from Select Kernel > Python Environments until the window is reloaded, so
+# gcs_tutorial.md has a step for that.
 
 step "Installing the Visual Studio Code extensions..."
 codeoss=/google/devshell/editor/code-oss-for-cloud-shell/bin/remote-cli/codeoss
