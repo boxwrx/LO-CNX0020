@@ -57,9 +57,6 @@ Pick the one which best serves your needs:
             A popup will appear asking if you trust the authors:<br>
             <img alt="VS Code Trust Authors" src="./.assets/images/vscode-trust-authors.png" /><br>
             Click the "Trust Folder & Continue" button.</li>
-        <li>You may see a "toast" window (a popup at the lower right) complaining about the selected python:<br>
-            <img alt="VS Code Invalid Python" src="./.assets/images/vscode-invalid-python.png" /><br>
-            Ignore it, this is fixed next.</br>
         <li>The post-installation commands will start in an embedded terminal at the bottom of the VS Code window.
                 They will take five to ten minutes to complete.
                 Wait for the post-installation command to complete running before proceeding:<br><br>
