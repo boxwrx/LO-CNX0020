@@ -126,7 +126,7 @@ Pick the one which best serves your needs:
     environment is enabled and selected.<br><br>
     The local copy of the repository is linked to the Docker container.
         Any work performed in the container will persist in that repository.<br><br>
-    If more details are desired there are several documentation paths to understanding this setup; Docker, Docker Desktop, and integrating a dev container with VS Code:<br>
+    If more details are desired there are several documentation paths to understanding this setup; Docker, Docker Desktop, and integrating a dev container with VS Code:<br><br>
     <ol type="a">
         <li>Docker Documentation (start with "Docker Basics"): <a href="https://docs.docker.com">https://docs.docker.com</a></li>
         <li>Docker Desktop: <a href="https://docs.docker.com/desktop/">https://docs.docker.com/desktop/</a></li>
