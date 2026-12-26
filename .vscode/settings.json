@@ -14,5 +14,8 @@
         "editor.defaultFormatter": "ms-python.python"
     },
     "python-envs.defaultEnvManager": "ms-python.python:venv",
-    "geminicodeassist.enable": false
+    "geminicodeassist.enable": false,
+    "geminicodeassist.inlineSuggestions.enableAuto": false,
+    "cloudcode.duetAI.enable": false,
+    "cloudcode.enableTelemetry": false
 }
