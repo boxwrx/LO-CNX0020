@@ -14,7 +14,9 @@ Cloud Shell does not run the setup automatically, so follow these steps:
 
 1. Close the terminal window labeled *cloudshell* at the bottom of the browser window, below the IDE area.
 1. Wait for all the steps in the spin-up dialog to finish, and wait for the IDE UI to appear.
-1. Ignore a "toast" popup window warning that *Cloud Code Assist* has been disabled.
+1. Ignore (or close) two "toast" popup windows about *Gemini Code Assist*: one warns that it has been disabled,
+    and the other that it failed to restart after five attempts.
+    They do not affect the activities.
     It is not possible to use this from a personal account without establishing a paid cloud project.
 1. From the Visual Studio Code menu at the top left of the IDE window (not the browser menu), click on <i>View &rarr; Terminal</i>.
     This opens the <i>Panel</i> at the bottom of the screen and leaves the <i>Terminal</i> tab with the focus.
@@ -37,6 +39,6 @@ Cloud Shell does not run the setup automatically, so follow these steps:
     This contains the instructions to adjust the activities in the book to this environment, and
     a link to a tutorial to use the Jupyter Notebooks.
 1. If the Cloud Shell is paused and restarted, this script does not need to be re-executed.
-    To completely remove this virtual machine, delete the folder with the repository name from
+    To completely remove this virtual machine after the course, delete the folder with the repository name from
     the ~/cloudshell_open folder and close the browser tab/window.
 1. Close this window when these tasks are complete.
